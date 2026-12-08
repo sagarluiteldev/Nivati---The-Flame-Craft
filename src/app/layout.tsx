@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Cormorant_Garamond, Lora } from "next/font/google";
+import { Inter, Libre_Caslon_Text, Lora } from "next/font/google";
 import dynamic from "next/dynamic";
 import "./globals.css";
 import { AppProvider } from "@/context/AppContext";
@@ -7,18 +7,18 @@ import { AppProvider } from "@/context/AppContext";
 const CartDrawer = dynamic(() => import("@/components/CartDrawer"));
 const SmoothScroller = dynamic(() => import("@/components/SmoothScroller"));
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
   preload: true,
   fallback: ["system-ui", "-apple-system", "sans-serif"],
 });
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const caslon = Libre_Caslon_Text({
+  variable: "--font-caslon",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "700"],
   display: "swap",
   preload: true,
   fallback: ["Georgia", "Cambria", "serif"],
@@ -36,7 +36,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#5a6c37",
+  themeColor: "#2a3e2c",
   viewportFit: "cover",
 };
 
@@ -135,9 +135,9 @@ const jsonLd = {
       telephone: "+9779842003249",
       email: "nivaticandles@gmail.com",
       sameAs: [
-        "https://www.instagram.com/nivati.np",
-        "https://www.facebook.com/nivati.np",
-        "https://www.tiktok.com/@nivati.np",
+        "https://www.instagram.com/nivati01?avpt=MWRremlkeWU2dndwcg==",
+        "https://www.facebook.com/share/1AAvZH3UtR/?mibextid=wwXIfr",
+        "https://www.tiktok.com/@nivati01?_r=1&_t=ZS-9C4JfO5LXoD",
       ],
       address: {
         "@type": "PostalAddress",
@@ -163,14 +163,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${caslon.variable} ${lora.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body suppressHydrationWarning className={`${jakarta.variable} ${cormorant.variable} ${lora.variable} antialiased`}>
+      <body suppressHydrationWarning className="antialiased">
         <AppProvider>
           <SmoothScroller />
           {children}

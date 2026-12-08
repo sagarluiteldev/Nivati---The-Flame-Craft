@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-olive: var(--theme-olive, #5a6c37);
-  --color-creme: var(--theme-creme, #FAFAFA);
-  --color-white: #FAFAFA;
-  --color-sage: var(--theme-sage, #1d5200);
+  --color-olive: var(--theme-olive, #2a3e2c);
+  --color-olive-bright: var(--theme-olive-bright, #426145);
+  --color-olive-deep: var(--theme-olive-deep, #1d2c1f);
+  --color-creme: var(--theme-creme, #ffffff);
+  --color-surface: var(--theme-surface, #f6f7f6);
+  --color-ink: var(--theme-ink, #182219);
+  --color-white: #ffffff;
+  --color-sage: var(--theme-sage, #334c36);
   --color-terracotta: #d3a795;
 
   --font-serif:
-    var(--font-cormorant), ui-serif, Georgia, Cambria, "Times New Roman", Times,
+    var(--font-caslon), ui-serif, Georgia, Cambria, "Times New Roman", Times,
     serif;
   --font-sans:
-    var(--font-jakarta), ui-sans-serif, system-ui, -apple-system,
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-lora:
     var(--font-lora), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
@@ -19,69 +23,151 @@
   --animate-spin-slow: spin 8s linear infinite;
 }
 
-:root {
-  --theme-olive: #5a6c37;
-  --theme-sage: #1d5200;
-  --theme-creme: #FAFAFA;
+@layer base {
+  :root {
+    --theme-olive: #2a3e2c;
+    --theme-olive-bright: #426145;
+    --theme-olive-deep: #1d2c1f;
+    --theme-sage: #334c36;
+    --theme-creme: #ffffff;
+    --theme-surface: #f6f7f6;
+    --theme-ink: #182219;
+    --nav-line: rgba(0, 0, 0, 0.2);
+    interpolate-size: allow-keywords;
+  }
+
+  html,
+  body {
+    background-color: var(--theme-creme);
+    color: var(--theme-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  :where(a:any-link, button, summary, input, textarea, select):focus-visible {
+    outline: 2px solid var(--theme-olive);
+    outline-offset: 2px;
+  }
 }
 
-html,
-body {
-  @apply bg-creme text-neutral-900 antialiased font-sans;
-  color: #1a1a1a;
-  width: 100%;
-  max-width: 100vw;
-  overflow-x: hidden;
-  -webkit-text-size-adjust: 100%;
+/* Crisp matte primary green button */
+.btn-mesh {
+  background-color: var(--theme-olive);
+  color: var(--theme-creme) !important;
+  transition: background-color 0.3s ease, opacity 0.3s ease;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  @apply font-serif;
+.btn-mesh:hover:not(:disabled) {
+  background-color: var(--theme-olive-deep);
 }
 
-/* Pure CSS Mesh Gradient & Grain — transformed to match primary brand olive (#5a6c37) */
+/* Admin legacy mesh helper preserved */
 .bg-mesh-grain {
   position: relative;
-  background-color: #445427;
-  background-image:
-    linear-gradient(160deg, transparent 25%, rgba(109, 131, 67, 0.4) 60%, rgba(138, 163, 88, 0.55) 100%),
-    linear-gradient(70deg, transparent 35%, rgba(90, 108, 55, 0.3) 70%, rgba(72, 92, 43, 0.25) 100%),
-    linear-gradient(135deg, #32401a 0%, #445427 25%, #5a6c37 50%, #6d8343 75%, #80994f 100%);
-  overflow: hidden;
-  isolation: isolate;
+  background-color: var(--theme-olive);
 }
 
-.bg-mesh-grain::after {
+/* Aroma Studio underline transition */
+.all-link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.4s ease;
+}
+
+.all-link:hover,
+.all-link:focus-visible,
+.all-link[data-active="true"] {
+  text-decoration-color: currentColor;
+}
+
+.link-sliding-line {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.link-sliding-line::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
-  background-size: 200px 200px;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.btn-mesh {
-  background-color: #445427;
-  background-image:
-    linear-gradient(160deg, transparent 25%, rgba(109, 131, 67, 0.4) 60%, rgba(138, 163, 88, 0.55) 100%),
-    linear-gradient(70deg, transparent 35%, rgba(90, 108, 55, 0.3) 70%, rgba(72, 92, 43, 0.25) 100%),
-    linear-gradient(135deg, #32401a 0%, #445427 25%, #5a6c37 50%, #6d8343 75%, #80994f 100%);
-  color: #FAFAFA !important;
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+.link-sliding-line:hover::after,
+.link-sliding-line:focus-visible::after,
+.link-sliding-line[data-active="true"]::after {
+  transform: scaleX(1);
 }
 
-.btn-mesh:hover {
-  filter: brightness(1.05);
+/* Marquee GPU track */
+@keyframes nivati-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-/* Prevent auto-zoom on iOS Safari and mobile browsers when focusing inputs / selects */
+.animate-marquee {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-marquee {
+    animation: nivati-marquee var(--marquee-duration, 34s) linear infinite;
+  }
+  .marquee-group:hover .animate-marquee {
+    animation-play-state: paused;
+  }
+}
+
+/* Native accessible FAQ details/summary intrinsic animation */
+details.faq-details::details-content {
+  overflow: clip;
+  contain: layout;
+}
+
+details.faq-details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.faq-details::details-content {
+    transition: block-size 0.32s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.32s ease, display 0.32s ease;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Prevent auto-zoom on iOS Safari */
 @media screen and (max-width: 768px) {
   input,
   select,
@@ -90,7 +176,6 @@ h6 {
   }
 }
 
-/* Hide scrollbar for cleaner UI */
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -99,46 +184,7 @@ h6 {
   display: none;
 }
 
-/* ==============================================================================
-   DISABLE HOVER EFFECTS ON MOBILE / TOUCH DEVICES ONLY
-   Prevents sticky hover states, unnatural scale jumps, and tap lags on mobile.
-   ============================================================================== */
-@media (hover: none), (max-width: 768px) {
-  *,
-  *::before,
-  *::after {
-    /* Reset scale/transforms triggered by hover */
-    &:hover {
-      transform: none !important;
-    }
-  }
-
-  /* Disable sticky hover backgrounds and shadow popups on touch cards */
-  .group:hover * {
-    transform: none !important;
-  }
-}
-
-/* ==============================================================================
-   CONTENT VISIBILITY & RENDERING OPTIMIZATIONS (MOBILE 95+ BOOST)
-   Skips layout, styling, and paint for below-the-fold content until scrolled near.
-   ============================================================================== */
-@media screen and (max-width: 768px) {
-  #experience,
-  #shop,
-  #workshops,
-  #story,
-  footer {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 600px;
-  }
-}
-
-/* ==============================================================================
-   HIGH FIDELITY INVOICE PRINT STYLES
-   Ensures pristine, publication-grade A4 invoice printing without dashboard chrome
-   or browser headers/footers (URL, dates, page numbers).
-   ============================================================================== */
+/* Invoice print styles */
 @media print {
   @page {
     size: auto;
@@ -184,15 +230,13 @@ h6 {
   }
 }
 
-/* Search popup input & placeholder - faded black editorial style */
 .search-popup-input {
-  color: rgba(0, 0, 0, 0.8) !important;
-  -webkit-text-fill-color: rgba(0, 0, 0, 0.8) !important;
+  color: rgba(31, 40, 20, 0.9) !important;
+  -webkit-text-fill-color: rgba(31, 40, 20, 0.9) !important;
 }
 
 .search-popup-input::placeholder {
-  color: rgba(0, 0, 0, 0.35) !important;
-  -webkit-text-fill-color: rgba(0, 0, 0, 0.35) !important;
+  color: rgba(31, 40, 20, 0.35) !important;
+  -webkit-text-fill-color: rgba(31, 40, 20, 0.35) !important;
   opacity: 1 !important;
 }
-

@@ -1,73 +1,56 @@
 "use client";
 
-import { motion } from "framer-motion";
-import Image from "next/image";
+import { useEffect, useRef } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 
 export default function Workshops() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"],
+  });
+
+  const rawY = useTransform(scrollYProgress, [0, 1], [-28, 28]);
+  const parallaxY = useSpring(rawY, { stiffness: 70, damping: 24, mass: 0.6 });
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    void video.play().catch(() => {});
+  }, []);
+
   return (
-    <section className="py-24 bg-creme relative overflow-hidden" id="workshops">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          
-          <motion.div 
-            className="relative h-125 w-full rounded-none overflow-hidden shadow-2xl"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 1 }}
+    <section id="workshops" className="bg-white">
+      <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+        <motion.div
+          ref={containerRef}
+          initial={{ opacity: 0.85, scale: 1.03 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+          className="relative w-full h-[240px] min-[420px]:h-[280px] sm:h-[420px] lg:h-[520px] overflow-hidden bg-white"
+        >
+          <motion.div
+            style={{ y: parallaxY }}
+            className="absolute inset-[-36px] will-change-transform"
           >
-            <Image 
-              src="/images/master_the_flame.jpg" 
-              alt="Artisan pouring lavender candle wax during a workshop"
-              fill
-              loading="lazy"
-              quality={80}
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+            <video
+              ref={videoRef}
+              src="/videos/Nivati%20web.mp4"
+              poster="/images/video-poster.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label="Nivati hand-poured candle studio showcase"
+              className="w-full h-full object-cover object-center"
             />
           </motion.div>
-
-          <motion.div 
-            className="flex flex-col gap-6"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 1, delay: 0.2 }}
-          >
-            <h2 className="text-4xl md:text-5xl font-serif text-black leading-tight">
-              Master the Flame.
-            </h2>
-            <p className="text-lg text-black/85 font-sans font-normal leading-relaxed">
-              Join our interactive online workshops and learn the art of candle making from the comfort of your home. From understanding scent notes and proper blending to mastering the perfect pour and wick setting.
-            </p>
-            
-            <ul className="flex flex-col gap-4 mt-2 mb-6">
-              {[
-                "Live step-by-step guidance",
-                "Understand scent throw and temperature",
-                "Learn troubleshooting techniques",
-                "Complete starter kit mailed to you"
-              ].map((item, idx) => (
-                <li key={idx} className="flex items-center gap-3 text-black border-b border-black/10 pb-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-black" />
-                  <span className="font-normal">{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div>
-              <a 
-                href="https://wa.me/9842003249?text=Hi,%20I%20would%20like%20to%20know%20more%20about%20the%20online%20candle%20making%20workshops"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-8 py-4 btn-mesh text-creme rounded-lg tracking-wide transition-all duration-300 hover:scale-[1.05] hover:-translate-y-1 active:scale-[0.95] inline-flex justify-center shadow-md"
-              >
-                Book a Virtual Seat
-              </a>
-            </div>
-          </motion.div>
-
-        </div>
+        </motion.div>
       </div>
     </section>
   );

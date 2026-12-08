@@ -1,209 +1,232 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
+import Image from "next/image";
 import { useSearchParams, useRouter } from "next/navigation";
-import { ArrowLeftIcon as ArrowLeft, ShoppingBagIcon as ShoppingBag } from "@heroicons/react/24/outline";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import QuickViewModal from "@/components/QuickViewModal";
+import ProductCard from "@/components/ProductCard";
+import FaqSection from "@/components/FaqSection";
+import InstagramMarquee from "@/components/InstagramMarquee";
+import SplitHeading from "@/components/SplitHeading";
 import { Product } from "@/lib/data";
-import { useAppContext } from "@/context/AppContext";
-import Image from "next/image";
+import { getCategoryList, matchesCategory } from "@/lib/catalog";
 
 interface ShopContentProps {
   products: Product[];
 }
 
+const ITEMS_PER_PAGE = 12;
+
 export default function ShopContent({ products }: ShopContentProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const activeCategory = searchParams.get("category") || "All";
-  const [isQuickViewOpen, setIsQuickViewOpen] = useState(false);
-  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const { addToCart } = useAppContext();
+  const [currentPage, setCurrentPage] = useState(1);
 
-  const categories = ["All", "Signature Candles", "Concrete Jar Candles", "Basic Jar Candles", "Mould Candles", "Premium Jar Candles", "Gel&Soy Jar", "Mini Jar", "Concrete Pots & More", "Candle Making Kit", "Candle Making Materials"];
+  const categories = useMemo(() => getCategoryList(products), [products]);
 
-  const filteredProducts = activeCategory === "All" 
-    ? products 
-    : products.filter(p => Array.isArray(p.category) ? p.category.includes(activeCategory) : p.category === activeCategory);
+  const filteredProducts = useMemo(() => {
+    return products.filter((p) => matchesCategory(p, activeCategory));
+  }, [products, activeCategory]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredProducts.length / ITEMS_PER_PAGE)
+  );
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedProducts = filteredProducts.slice(
+    (safePage - 1) * ITEMS_PER_PAGE,
+    safePage * ITEMS_PER_PAGE
+  );
+
+  const handleCategoryChange = (cat: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (cat === "All") {
+      params.delete("category");
+    } else {
+      params.set("category", cat);
+    }
+    setCurrentPage(1);
+    const queryStr = params.toString();
+    router.push(queryStr ? `/shop?${queryStr}` : "/shop", { scroll: false });
+  };
 
   return (
-    <main className="min-h-screen flex flex-col pt-20 md:pt-24 bg-creme transition-colors duration-700">
-      <Navbar />
-      <QuickViewModal 
-        isOpen={isQuickViewOpen} 
-        onClose={() => setIsQuickViewOpen(false)} 
-        product={quickViewProduct} 
-      />
-      
-      <div className="grow max-w-7xl mx-auto px-6 w-full pt-4 pb-12 md:pt-6 md:pb-24">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 md:mb-8 gap-4 md:gap-6">
-          <div>
-            <Link href="/" className="inline-flex items-center gap-2 text-black/60 hover:text-black transition-colors mb-3 md:mb-4 text-sm">
-              <ArrowLeft className="w-4 h-4" /> Back to Home
-            </Link>
-            <h1 className="text-3xl md:text-6xl font-serif text-black">All Collections</h1>
-          </div>
+    <main className="relative min-h-screen flex flex-col bg-creme">
+      <Navbar lightLogo />
+
+      {/* Exact Aroma Studio Inner Banner Section (15-all-products-top.png) */}
+      <section className="relative pt-[136px] pb-[52px] md:pt-[220px] md:pb-[100px] lg:pt-[260px] lg:pb-[100px] overflow-hidden bg-olive-deep">
+        <Image
+          src="/images/shop-banner.jpg"
+          alt="Nivati artisanal candles collection"
+          fill
+          priority
+          quality={85}
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: "linear-gradient(rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.42))",
+          }}
+        />
+
+        <div className="relative z-10 w-full max-w-[1560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 flex items-center justify-center text-center">
+          <SplitHeading
+            as="h1"
+            immediate
+            text={activeCategory === "All" ? "All Products" : activeCategory}
+            className="font-serif text-[32px] sm:text-[38px] lg:text-[44px] font-normal leading-[1.2] text-creme"
+          />
         </div>
+      </section>
 
-        {/* Categories Dropdown Filter */}
-        <div className="relative mb-6 md:mb-8 z-40">
-          <button 
-            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-            className="inline-flex items-center gap-3 px-6 py-3 bg-black/5 border border-black/10 text-black rounded-lg text-sm font-medium hover:bg-black/10 transition-all select-none cursor-pointer"
-          >
-            <span>Category: <strong className="text-black font-semibold">{activeCategory}</strong></span>
-            <svg 
-              className={`w-4 h-4 text-black/60 transition-transform duration-300 ${isDropdownOpen ? 'rotate-180' : ''}`} 
-              fill="none" 
-              viewBox="0 0 24 24" 
-              stroke="currentColor"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
+      {/* Exact Aroma Studio All-Product Section (320px Sticky Category List + Product Grid) */}
+      <section className="py-[36px] md:py-[80px] lg:py-[100px] bg-creme">
+        <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] xl:grid-cols-[260px_1fr] gap-[24px] lg:gap-[32px] xl:gap-[36px] items-start">
+            {/* Left Sticky Category List (Horizontal Filter Strip on Mobile, Sticky Sidebar on Desktop) */}
+            <aside className="flex flex-col items-start gap-[14px] lg:gap-[30px] lg:sticky lg:top-[60px] w-full overflow-hidden">
+              <h2 className="font-serif text-[24px] lg:text-[34px] font-normal leading-[1.2] text-ink">
+                Category List
+              </h2>
 
-          {isDropdownOpen && (
-            <>
-              {/* Overlay backdrop to close on outside click */}
-              <div 
-                className="fixed inset-0 z-30" 
-                onClick={() => setIsDropdownOpen(false)}
-              />
-              <div 
-                className="absolute left-0 mt-2 w-64 bg-creme border border-black/10 rounded-lg shadow-xl z-40 p-2 flex flex-col gap-1"
-              >
-                {categories.map((cat, i) => (
-                  <button 
-                    key={i} 
-                    onClick={() => {
-                      const params = new URLSearchParams(searchParams.toString());
-                      if (cat === "All") {
-                        params.delete("category");
-                      } else {
-                        params.set("category", cat);
-                      }
-                      router.push(`/shop?${params.toString()}`, { scroll: false });
-                      setIsDropdownOpen(false);
-                    }}
-                    className={`text-left px-4 py-2.5 rounded-lg text-sm transition-all flex items-center justify-between cursor-pointer ${
-                      activeCategory === cat 
-                        ? 'btn-mesh text-creme font-medium' 
-                        : 'text-black/80 hover:bg-black/5'
-                    }`}
+              <ul className="flex flex-row lg:flex-col items-center lg:items-start gap-[8px] lg:gap-y-[10px] list-none p-0 m-0 w-full overflow-x-auto pb-1 lg:pb-0 lg:overflow-visible scrollbar-hide">
+                {categories.map((cat) => {
+                  const isActive = activeCategory === cat;
+                  const label = cat === "All" ? "All Products" : cat;
+                  return (
+                    <li key={cat} className="shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => handleCategoryChange(cat)}
+                        className={`lg:hidden px-[14px] py-[8px] border text-[13px] font-sans whitespace-nowrap transition-colors cursor-pointer ${
+                          isActive
+                            ? "bg-olive text-creme border-olive font-medium"
+                            : "bg-surface text-ink border-black/15"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleCategoryChange(cat)}
+                        className="hidden lg:inline-block all-link font-sans text-[16px] font-normal text-ink leading-[1.2] py-0.5 cursor-pointer text-left"
+                        data-active={isActive ? "true" : undefined}
+                      >
+                        {label}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </aside>
+
+            {/* Right 3-Column Product Grid + Sharp Pagination */}
+            <div>
+              {paginatedProducts.length === 0 ? (
+                <div className="bg-surface p-12 text-center flex flex-col items-center gap-4">
+                  <p className="font-serif text-2xl text-ink">
+                    No products found in this category.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => handleCategoryChange("All")}
+                    className="px-8 py-3 bg-olive text-white text-sm font-sans font-medium cursor-pointer"
                   >
-                    <span>{cat}</span>
-                    {activeCategory === cat && (
-                      <svg className="w-4 h-4 text-current" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                      </svg>
-                    )}
+                    View All Products
                   </button>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
+                </div>
+              ) : (
+                <motion.div
+                  layout
+                  className="grid grid-cols-2 xl:grid-cols-3 gap-[12px] sm:gap-[20px] lg:gap-[24px]"
+                >
+                  <AnimatePresence mode="popLayout">
+                    {paginatedProducts.map((product) => (
+                      <motion.div
+                        layout
+                        key={product.id}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.98 }}
+                        transition={{ duration: 0.25 }}
+                      >
+                        <ProductCard product={product} />
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
+                </motion.div>
+              )}
 
-        {/* Uniform Grid Layout */}
-        <motion.div layout className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 mb-16 md:mb-24">
-          <AnimatePresence mode="popLayout">
-            {filteredProducts.map((product) => (
-              <motion.div
-                layout
-                key={product.id}
-                className="col-span-1 group"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4 }}
-              >
-                <Link href={`/shop/${product.id}`} className="block w-full">
-                  <div className="aspect-4/5 md:aspect-3/4 relative rounded-none overflow-hidden bg-olive/5 w-full mb-3 md:mb-4">
-                    <div className="absolute inset-0 bg-olive/10 mix-blend-multiply z-10 transition-opacity duration-500 group-hover:opacity-0" style={{ transform: "translateZ(0)" }} />
-                    <Image 
-                      src={product.img} 
-                      alt={product.title}
-                      fill
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 will-change-transform"
-                    />
-                    
-                    <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20 flex gap-2">
-                      {product.tag && (
-                        <span className="px-3 py-1 bg-creme text-black text-xs font-medium tracking-wide rounded-full">
-                          {product.tag}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Quick View Button - Desktop Only */}
-                    <button 
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setQuickViewProduct(product);
-                        setIsQuickViewOpen(true);
-                      }}
-                      className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-creme/90 backdrop-blur-md text-black px-6 py-2.5 rounded-lg font-medium tracking-wide shadow-lg hover:bg-creme hover:scale-105 cursor-pointer"
-                    >
-                      Quick View
-                    </button>
-
-                    {/* Quick Add to Cart Round Icon Button - Bottom Right */}
+              {/* Aroma Studio Pagination */}
+              {totalPages > 1 && (
+                <nav
+                  aria-label="Shop pagination"
+                  className="mt-[32px] sm:mt-[40px] flex items-center justify-center gap-[8px] sm:gap-[16px] flex-wrap"
+                >
+                  {safePage > 1 && (
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        addToCart({
-                          id: product.id,
-                          title: product.title,
-                          price: product.price,
-                          quantity: 1,
-                          image: product.img
-                        });
+                      onClick={() => {
+                        setCurrentPage((p) => Math.max(1, p - 1));
+                        window.scrollTo({ top: 340, behavior: "smooth" });
                       }}
-                      style={{ bottom: "16px", right: "16px" }}
-                      className="absolute bottom-4 right-4 z-30 w-10 h-10 md:w-11 md:h-11 rounded-full bg-creme/95 hover:bg-olive text-black hover:text-creme backdrop-blur-md flex items-center justify-center shadow-lg shadow-black/20 hover:shadow-xl transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer border border-black/10"
-                      aria-label={`Add ${product.title} to cart`}
-                      title="Add to cart"
+                      className="px-[14px] sm:px-[20px] py-[8px] sm:py-[10px] bg-surface border border-black/20 text-[14px] sm:text-[16px] font-sans text-ink hover:bg-olive hover:text-white transition-colors cursor-pointer"
                     >
-                      <ShoppingBag className="w-5 h-5 md:w-5.5 md:h-5.5" />
+                      ‹ Previous
                     </button>
+                  )}
 
-                    {/* Scent Note Hover Micro-Animation */}
-                    <div className="absolute top-4 right-4 md:top-6 md:right-6 z-20 flex flex-col gap-2 items-end opacity-0 group-hover:opacity-100 transition-all duration-500 translate-x-4 group-hover:translate-x-0">
-                      {product.scentNotes && product.scentNotes.top !== "Unscented" && product.scentNotes.top !== "Customize your own" && (
-                        <>
-                          <span className="px-3 py-1 bg-creme/90 backdrop-blur-sm text-black text-xs font-medium rounded-full shadow-sm delay-75">
-                            Top: {product.scentNotes.top.split(',')[0]}
-                          </span>
-                          <span className="px-3 py-1 bg-creme/90 backdrop-blur-sm text-black text-xs font-medium rounded-full shadow-sm delay-150">
-                            Mid: {product.scentNotes.mid.split(',')[0]}
-                          </span>
-                        </>
-                      )}
-                    </div>
-                  </div>
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                    (pageNum) => {
+                      const isCurrent = pageNum === safePage;
+                      return (
+                        <button
+                          key={pageNum}
+                          type="button"
+                          onClick={() => {
+                            setCurrentPage(pageNum);
+                            window.scrollTo({ top: 340, behavior: "smooth" });
+                          }}
+                          aria-current={isCurrent ? "page" : undefined}
+                          className={`px-[12px] sm:px-[16px] py-[8px] sm:py-[10px] text-[14px] sm:text-[15px] font-sans border border-black/20 transition-colors cursor-pointer ${
+                            isCurrent
+                              ? "bg-olive text-white"
+                              : "bg-surface text-ink hover:bg-olive hover:text-white"
+                          }`}
+                        >
+                          {pageNum}
+                        </button>
+                      );
+                    }
+                  )}
 
-                  <div className="pt-1 pb-2 px-1 md:px-2 flex justify-between items-start">
-                    <div>
-                      <h3 className="text-sm md:text-lg font-serif text-black mb-1 group-hover:text-black/70 transition-colors line-clamp-2 leading-tight">{product.title}</h3>
-                      <p className="text-black/70 font-sans font-normal text-xs md:text-sm">Rs {product.price}</p>
-                    </div>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-      </div>
-      
+                  {safePage < totalPages && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCurrentPage((p) => Math.min(totalPages, p + 1));
+                        window.scrollTo({ top: 340, behavior: "smooth" });
+                      }}
+                      className="px-[14px] sm:px-[20px] py-[8px] sm:py-[10px] bg-surface border border-black/20 text-[14px] sm:text-[16px] font-sans text-ink hover:bg-olive hover:text-white transition-colors cursor-pointer"
+                    >
+                      Next ›
+                    </button>
+                  )}
+                </nav>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <FaqSection />
+      <InstagramMarquee />
       <Footer />
     </main>
   );

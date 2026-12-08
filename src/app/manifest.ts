@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Handcrafted natural soy wax candles, artisanal scents, and mindful crafting supplies.",
     start_url: "/",
     display: "standalone",
-    background_color: "#FAFAFA",
-    theme_color: "#5a6c37",
+    background_color: "#ffffff",
+    theme_color: "#2a3e2c",
     icons: [
       {
         src: "/favicon-192x192.png",

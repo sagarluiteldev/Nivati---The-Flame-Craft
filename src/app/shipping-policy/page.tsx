@@ -10,30 +10,29 @@ export const metadata: Metadata = {
 
 export default function ShippingPolicyPage() {
   return (
-    <main className="min-h-screen flex flex-col pt-32 bg-creme">
+    <main className="relative min-h-screen flex flex-col pt-36 sm:pt-40 bg-creme">
       <Navbar />
       
       <div className="grow max-w-3xl mx-auto px-6 py-12 md:py-20 w-full">
         <div className="text-center mb-16">
-          <div className="w-20 h-20 rounded-full overflow-hidden mb-6 mx-auto shadow-md bg-olive/5 relative">
+          <div className="w-20 h-20 overflow-hidden mb-6 mx-auto bg-surface border border-ink/10 relative">
             <Image 
               src="/images/logo.png" 
               alt="Nivati Logo" 
               fill
               sizes="80px"
-              className="object-cover mix-blend-multiply" 
-              style={{ transform: "translateZ(0)" }}
+              className="object-contain p-2" 
             />
           </div>
-          <h1 className="text-4xl md:text-6xl font-serif text-olive mb-4">
+          <h1 className="text-4xl md:text-6xl font-serif text-ink mb-4">
             Shipping Policy
           </h1>
-          <p className="text-olive/60 font-serif italic text-base md:text-lg">
+          <p className="text-olive font-serif italic text-base md:text-lg">
             Handcrafted with Care, Delivered with Love.
           </p>
         </div>
 
-        <div className="space-y-12 font-sans text-olive/80 text-sm md:text-base leading-relaxed">
+        <div className="space-y-12 font-sans text-ink/80 text-sm md:text-base leading-relaxed">
           <section className="border-b border-olive/10 pb-8">
             <h2 className="text-2xl font-serif text-olive mb-4">Order Processing</h2>
             <p>

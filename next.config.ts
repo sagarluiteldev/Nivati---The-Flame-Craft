@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 80, 85, 90],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
     deviceSizes: [360, 414, 640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
@@ -20,7 +21,8 @@ const nextConfig: NextConfig = {
     ],
   },
   async headers() {
-    return [
+    const isProd = process.env.NODE_ENV === "production";
+    const baseHeaders = [
       {
         source: "/:path*",
         headers: [
@@ -42,17 +44,16 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+    ];
+
+    if (!isProd) {
+      return baseHeaders;
+    }
+
+    return [
+      ...baseHeaders,
       {
         source: "/images/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
-      {
-        source: "/_next/static/:path*",
         headers: [
           {
             key: "Cache-Control",

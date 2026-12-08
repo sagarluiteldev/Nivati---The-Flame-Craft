@@ -10,26 +10,30 @@ export default function SmoothScroller() {
   useEffect(() => {
     if (isAdmin) return;
 
-    // Use native hardware-accelerated momentum scrolling on touch/mobile devices
-    const isTouch = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    const isTouch =
+      window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
     if (isTouch) return;
 
     let lenisInstance: import("lenis").default | null = null;
     let rafId: number;
 
     import("lenis").then(({ default: Lenis }) => {
-      // Re-verify in case screen resized
       if (window.innerWidth < 768) return;
 
       lenisInstance = new Lenis({
-        duration: 1.0,
-        lerp: 0.1,
+        duration: 1.25,
+        lerp: 0.08,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         orientation: "vertical",
         gestureOrientation: "vertical",
         smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 1.5,
+        wheelMultiplier: 0.95,
+        touchMultiplier: 1.4,
         infinite: false,
       });
 

@@ -45,13 +45,13 @@ export default function Error({ error, reset }: ErrorProps) {
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <button
             onClick={() => reset()}
-            className="w-full sm:w-auto px-8 py-3 btn-mesh text-creme rounded-full transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 hover:shadow-lg active:scale-95 text-base font-medium font-sans"
+            className="w-full sm:w-auto px-8 py-3.5 btn-mesh text-creme transition-colors text-base font-medium font-sans cursor-pointer"
           >
             Try Again
           </button>
           <Link
             href="/"
-            className="w-full sm:w-auto px-8 py-3 border border-olive/20 text-olive rounded-full transition-all duration-300 hover:bg-olive/5 hover:border-olive/45 active:scale-95 text-base font-medium font-sans"
+            className="w-full sm:w-auto px-8 py-3.5 border border-ink/20 bg-surface text-ink transition-colors hover:bg-olive hover:text-creme text-base font-medium font-sans"
           >
             Return Home
           </Link>

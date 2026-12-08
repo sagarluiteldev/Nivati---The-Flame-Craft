@@ -31,9 +31,9 @@ export default async function ProductDetailPage({ params }: Props) {
 
   if (!product) {
     return (
-      <main className="min-h-screen py-32 flex flex-col items-center justify-center bg-creme">
-        <h1 className="text-4xl font-serif text-olive mb-4">Product Not Found</h1>
-        <Link href="/shop" className="text-olive hover:underline">
+      <main className="min-h-screen py-40 flex flex-col items-center justify-center bg-creme px-6 text-center">
+        <h1 className="text-4xl font-serif text-ink mb-4">Product Not Found</h1>
+        <Link href="/shop" className="px-8 py-3 btn-mesh text-creme text-sm font-sans font-medium">
           Return to Shop
         </Link>
       </main>

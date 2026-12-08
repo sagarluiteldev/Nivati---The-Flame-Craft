@@ -1,20 +1,38 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { ShoppingBagIcon as ShoppingBag, Bars3Icon as Menu, XMarkIcon as X } from "@heroicons/react/24/outline";
+import {
+  Bars3Icon as Menu,
+  XMarkIcon as X,
+} from "@heroicons/react/24/outline";
+import { NavCartIcon, SearchLoupeIcon } from "@/components/Icons";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useAppContext } from "@/context/AppContext";
-import { MagnifyingGlassIcon as SearchIcon } from "@heroicons/react/24/outline";
 import SearchOverlay from "@/components/SearchOverlay";
 
-export default function Navbar() {
+const navItems = [
+  { label: "Home", href: "/" },
+  { label: "Shop", href: "/shop" },
+  { label: "Collections", href: "/#collections" },
+  { label: "About Us", href: "/#about" },
+  { label: "Workshops", href: "/#workshops" },
+  { label: "Wholesale", href: "/wholesale" },
+];
+
+export default function Navbar({
+  lightLogo = false,
+}: {
+  showTopBar?: boolean;
+  lightLogo?: boolean;
+}) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const pathname = usePathname();
   const { cart, setIsCartOpen } = useAppContext();
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -23,8 +41,6 @@ export default function Navbar() {
     }, 0);
     return () => clearTimeout(timer);
   }, [pathname]);
-
-  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isMobileMenuOpen) return;
@@ -39,10 +55,13 @@ export default function Navbar() {
 
     const firstElement = focusableElements[0];
     const lastElement = focusableElements[focusableElements.length - 1];
-
     firstElement.focus();
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsMobileMenuOpen(false);
+        return;
+      }
       if (e.key !== "Tab") return;
 
       if (e.shiftKey) {
@@ -61,18 +80,6 @@ export default function Navbar() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isMobileMenuOpen]);
-
-  const navItems = [
-    { label: "Home", href: "/" },
-    { label: "Shop", href: "/shop" },
-    { label: "Workshops", href: "/#workshops" },
-    { 
-      label: "Join a Class", 
-      href: "https://wa.me/9842003249?text=Hi,%20I%20would%20like%20to%20know%20more%20about%20the%20online%20candle%20making%20workshops",
-      external: true 
-    },
-    { label: "Our Story", href: "/#story" },
-  ];
 
   const totalCartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
@@ -99,243 +106,203 @@ export default function Navbar() {
 
   return (
     <>
-      {isSearchOpen && <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />}
+      {isSearchOpen && (
+        <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      )}
 
-      {/* Borderless Header (Moves up naturally with the hero section, zero fixed background box) */}
-      <motion.header
-        className="absolute top-0 left-0 right-0 z-30 pointer-events-none py-4 md:py-6 bg-transparent"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-      >
-        <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 xl:px-14 flex items-start justify-between">
-          
-          {/* Top-Left: Nivati Logo (Remains at exact same spot) */}
+      {/* Transparent Absolute Header */}
+      <header className="absolute top-0 left-0 right-0 z-20 pointer-events-none py-[20px] lg:py-[30px]">
+        <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 flex items-center justify-between gap-[20px]">
+          {/* Left: Brand Logo (50% larger) + Baseline-Aligned Nivati Wordmark */}
           <div className="pointer-events-auto">
-            <Link 
-              href="/" 
-              className="flex items-center transform hover:scale-105 transition-transform duration-300 cursor-pointer"
-              onClick={(e) => {
-                if (pathname === '/') {
-                  e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-              }}
+            <Link
+              href="/"
+              onClick={(e) => handleLinkClick(e, "/")}
               aria-label="Nivati Home"
+              className="inline-flex items-center"
             >
-              <Image 
-                src="/images/logo.png" 
-                alt="Nivati Logo" 
-                width={110} 
-                height={110} 
+              <Image
+                src="/images/logo.png"
+                alt="Nivati"
+                width={56}
+                height={56}
                 priority
-                className="h-18 w-18 sm:h-20 sm:w-20 md:h-24 md:w-24 lg:h-26 lg:w-26 object-contain transition-all" 
+                className={`h-[48px] w-[48px] sm:h-[56px] sm:w-[56px] object-contain shrink-0 ${
+                  lightLogo ? "brightness-0 invert" : ""
+                }`}
               />
             </Link>
           </div>
 
-          {/* Desktop Right Side: Vertical Nav + Icons Horizontally Below Our Story */}
-          <div className="pointer-events-auto hidden md:flex flex-col items-start">
-            
-            {/* Vertical Editorial Links (Rock-solid alignment, zero hover shift, brand typography) */}
-            <nav className="flex flex-col items-start font-sans text-xs uppercase tracking-[0.22em] text-neutral-800 select-none">
-              {navItems.map((item) => {
-                const isActive = item.href === "/" 
-                  ? pathname === "/" 
-                  : !item.external && pathname.startsWith(item.href);
+          {/* Desktop Right: Pure White Segmented Cells (1px rgba(0,0,0,0.2) dividers) */}
+          <div className="pointer-events-auto hidden lg:flex items-stretch">
+            <nav aria-label="Primary" className="flex items-stretch">
+              <ul className="flex items-stretch m-0 p-0 list-none">
+                {navItems.map((item) => {
+                  const isActive =
+                    item.href === "/"
+                      ? pathname === "/"
+                      : !item.href.startsWith("/#") && pathname.startsWith(item.href);
 
-                const linkContent = (
-                  <>
-                    {/* Fixed-width indicator container: completely eliminates any layout jump on hover */}
-                    <span 
-                      className={`w-4 inline-flex items-center justify-start transition-opacity duration-200 ${
-                        isActive 
-                          ? "opacity-100 text-neutral-950 font-bold" 
-                          : "opacity-0 group-hover:opacity-40 text-neutral-500"
-                      }`}
-                    >
-                      —
-                    </span>
-                    <span>{item.label}</span>
-                  </>
-                );
-
-                const linkClass = `group flex items-center py-1 cursor-pointer transition-colors duration-200 ${
-                  isActive 
-                    ? "text-neutral-950 font-semibold" 
-                    : "text-neutral-600 hover:text-neutral-950 font-medium"
-                }`;
-
-                if (item.external) {
                   return (
-                    <a
+                    <li
                       key={item.label}
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={linkClass}
+                      className="bg-white border-r border-black/20 flex items-center"
                     >
-                      {linkContent}
-                    </a>
+                      <Link
+                        href={item.href}
+                        onClick={(e) => handleLinkClick(e, item.href)}
+                        aria-current={isActive ? "page" : undefined}
+                        className="all-link px-[20px] py-[15px] text-[16px] font-sans font-medium text-ink leading-[1.2] block"
+                        data-active={isActive ? "true" : undefined}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
                   );
-                }
+                })}
+              </ul>
+            </nav>
+
+            {/* Search Cell */}
+            <button
+              type="button"
+              onClick={() => setIsSearchOpen(true)}
+              className="bg-white border-r border-black/20 p-[15px] flex items-center justify-center text-ink hover:text-olive transition-colors cursor-pointer"
+              aria-label="Search products"
+            >
+              <SearchLoupeIcon className="w-[20px] h-[20px]" />
+            </button>
+
+            {/* Cart Cell */}
+            <button
+              type="button"
+              onClick={() => setIsCartOpen(true)}
+              className="bg-white p-[15px] relative flex items-center justify-center text-ink hover:text-olive transition-colors cursor-pointer"
+              aria-label={`Open shopping cart (${totalCartCount} items)`}
+            >
+              <NavCartIcon className="w-[20px] h-[20px]" />
+              <span className="absolute top-[5px] right-[5px] min-w-[18px] h-[18px] px-1 rounded-full bg-olive text-white text-[10px] font-sans font-bold leading-[18px] text-center">
+                {totalCartCount}
+              </span>
+            </button>
+          </div>
+
+          {/* Mobile / Tablet Right: Segmented Action Cells */}
+          <div className="pointer-events-auto flex lg:hidden items-stretch bg-white border border-black/15">
+            <button
+              type="button"
+              onClick={() => setIsSearchOpen(true)}
+              className="w-[44px] h-[44px] border-r border-black/15 text-ink flex items-center justify-center cursor-pointer"
+              aria-label="Search"
+            >
+              <SearchLoupeIcon className="w-5 h-5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsCartOpen(true)}
+              className="w-[44px] h-[44px] border-r border-black/15 relative text-ink flex items-center justify-center cursor-pointer"
+              aria-label={`Open shopping cart (${totalCartCount} items)`}
+            >
+              <NavCartIcon className="w-5 h-5" />
+              <span className="absolute top-[4px] right-[4px] min-w-[16px] h-[16px] px-1 rounded-full bg-olive text-white text-[9px] font-sans font-bold leading-[16px] text-center">
+                {totalCartCount}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="w-[44px] h-[44px] text-ink flex items-center justify-center cursor-pointer"
+              aria-label="Toggle navigation menu"
+              aria-expanded={isMobileMenuOpen}
+            >
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Dropdown / Fullscreen Menu */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            ref={mobileMenuRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-50 bg-white px-5 py-6 lg:hidden flex flex-col pointer-events-auto"
+          >
+            <div className="flex items-center justify-between border-b border-black/15 pb-4">
+              <Link
+                href="/"
+                onClick={() => setIsMobileMenuOpen(false)}
+                aria-label="Nivati Home"
+                className="inline-flex items-center"
+              >
+                <Image
+                  src="/images/logo.png"
+                  alt="Nivati"
+                  width={48}
+                  height={48}
+                  className="h-[48px] w-[48px] object-contain shrink-0"
+                />
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-11 h-11 flex items-center justify-center text-ink cursor-pointer"
+                aria-label="Close navigation menu"
+              >
+                <X className="w-6 h-6" aria-hidden="true" />
+              </button>
+            </div>
+
+            <nav aria-label="Mobile" className="flex flex-col mt-4">
+              {navItems.map((item) => {
+                const isActive =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : !item.href.startsWith("/#") && pathname.startsWith(item.href);
 
                 return (
                   <Link
                     key={item.label}
                     href={item.href}
-                    onClick={(e) => handleLinkClick(e, item.href)}
-                    className={linkClass}
-                  >
-                    {linkContent}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            {/* Clean Bigger Icons Only, Aligned Horizontally Just Below Our Story Nav */}
-            <div className="flex items-center gap-4 mt-4 pl-4 text-neutral-800">
-              <button 
-                onClick={() => setIsSearchOpen(true)}
-                className="text-neutral-800 hover:text-olive transition-colors p-1 cursor-pointer"
-                aria-label="Search"
-              >
-                <SearchIcon className="w-6 h-6" />
-              </button>
-
-              <button 
-                className="text-neutral-800 hover:text-olive transition-colors relative p-1 cursor-pointer" 
-                aria-label="Cart"
-                onClick={() => setIsCartOpen(true)}
-              >
-                <ShoppingBag className="w-6 h-6" />
-                {totalCartCount > 0 && (
-                  <span className="absolute -top-1.5 -right-2 min-w-5 h-5 px-1 rounded-full bg-olive text-creme text-[11px] flex items-center justify-center font-bold shadow-xs">
-                    {totalCartCount}
-                  </span>
-                )}
-              </button>
-            </div>
-          </div>
-
-          {/* Mobile Right Side: Bigger Action Icons & Hamburger */}
-          <div className="pointer-events-auto flex md:hidden items-center gap-3 text-neutral-800 pt-1">
-            <button 
-              onClick={() => setIsSearchOpen(true)}
-              className="p-1.5 text-neutral-800 hover:text-olive transition-colors cursor-pointer"
-              aria-label="Search"
-            >
-              <SearchIcon className="w-7 h-7" />
-            </button>
-
-            <button 
-              className="relative p-1.5 text-neutral-800 hover:text-olive transition-colors cursor-pointer" 
-              aria-label="Cart"
-              onClick={() => setIsCartOpen(true)}
-            >
-              <ShoppingBag className="w-7 h-7" />
-              {totalCartCount > 0 && (
-                <span className="absolute -top-0.5 -right-1 min-w-4.5 h-4.5 px-1 rounded-full bg-olive text-creme text-[10px] flex items-center justify-center font-bold shadow-xs">
-                  {totalCartCount}
-                </span>
-              )}
-            </button>
-
-            <button 
-              className="p-1.5 text-neutral-900 cursor-pointer active:scale-95"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label="Toggle menu"
-            >
-              <Menu className="w-8 h-8" />
-            </button>
-          </div>
-
-        </div>
-      </motion.header>
-
-      {/* Mobile Menu Drawer */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            ref={mobileMenuRef}
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-50 bg-creme pt-7 px-7 sm:px-10 md:hidden flex flex-col pointer-events-auto"
-          >
-            {/* Top Bar inside Drawer: Big Logo & Big Close Button (X) - Zero Horizontal Lines */}
-            <div className="flex items-center justify-between w-full">
-              <Link 
-                href="/" 
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center cursor-pointer"
-                aria-label="Nivati Home"
-              >
-                <Image 
-                  src="/images/logo.png" 
-                  alt="Nivati Logo" 
-                  width={96} 
-                  height={96} 
-                  priority
-                  className="h-20 w-20 sm:h-24 sm:w-24 object-contain" 
-                />
-              </Link>
-              
-              <button
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="p-2 text-neutral-900 hover:text-olive transition-colors cursor-pointer active:scale-95"
-                aria-label="Close menu"
-              >
-                <X className="w-10 h-10 stroke-[1.5]" />
-              </button>
-            </div>
-
-            {/* Navigation Links - Positioned just below Logo and X with good clean gap */}
-            <nav className="flex flex-col items-start gap-7 font-sans text-2xl uppercase tracking-[0.22em] text-neutral-900 mt-12 sm:mt-14">
-              {navItems.map((item) => {
-                const isActive = item.href === "/" ? pathname === "/" : !item.external && pathname.startsWith(item.href);
-                const itemClass = `flex items-center gap-3 transition-colors cursor-pointer ${
-                  isActive ? "text-neutral-950 font-bold" : "text-neutral-600 hover:text-neutral-950 font-medium"
-                }`;
-
-                if (item.external) {
-                  return (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className={itemClass}
-                    >
-                      {isActive && <span className="text-olive">—</span>}
-                      <span>{item.label}</span>
-                    </a>
-                  );
-                }
-
-                return (
-                  <Link 
-                    key={item.label}
-                    href={item.href} 
                     onClick={(e) => {
                       setIsMobileMenuOpen(false);
                       handleLinkClick(e, item.href);
-                    }} 
-                    className={itemClass}
+                    }}
+                    className={`py-3.5 border-b border-black/10 font-serif text-[20px] leading-[1.2] ${
+                      isActive ? "text-olive" : "text-ink"
+                    }`}
                   >
-                    {isActive && <span className="text-olive">—</span>}
-                    <span>{item.label}</span>
+                    {item.label}
                   </Link>
                 );
               })}
             </nav>
 
-            {/* Bottom details - Zero border lines */}
-            <div className="mt-auto pb-10 flex items-center justify-between text-xs text-neutral-400 uppercase tracking-widest font-sans">
-              <span>Hand-Poured in Nepal</span>
-              <span>Pure Soy Wax</span>
+            <div className="mt-auto pt-6 flex flex-col gap-3">
+              <Link
+                href="/shop"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full py-4 bg-olive text-creme text-center font-sans text-base font-medium"
+              >
+                Shop All Candles
+              </Link>
+              <div className="flex items-center justify-between text-xs font-sans text-ink/60 pt-1">
+                <span>Hand-poured in Kathmandu</span>
+                <a href="tel:+9779842003249" className="underline">
+                  +977 9842003249
+                </a>
+              </div>
             </div>
           </motion.div>
         )}

@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactNode, useState, useEffect, useContext, createContext } from 'react';
+import { MotionConfig } from 'framer-motion';
 
 export interface CartItem {
   id: string;
@@ -107,9 +108,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setIsCartOpen,
       }}
     >
-      <div className="min-h-screen transition-colors duration-700 w-full relative">
-        {children}
-      </div>
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen transition-colors duration-700 w-full relative">
+          {children}
+        </div>
+      </MotionConfig>
     </AppContext.Provider>
   );
 }

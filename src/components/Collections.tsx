@@ -1,156 +1,162 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import Link from "next/link";
-import { ArrowRightIcon as ArrowRight } from "@heroicons/react/24/outline";
 import Image from "next/image";
+import SplitHeading from "@/components/SplitHeading";
 
 export default function Collections() {
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 14 },
-    show: (custom: number) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        delay: custom * 0.07,
-        ease: [0.25, 1, 0.5, 1],
-      },
-    }),
-  };
+  const topCollageRef = useRef<HTMLDivElement>(null);
+  const bottomCollageRef = useRef<HTMLDivElement>(null);
 
-  const collections = [
-    {
-      title: "Signature Candles",
-      description: "Best-selling scented candles for your sanctuary.",
-      image: "/images/IMG_4084.jpg",
-      href: "/shop?category=Signature Candles",
-    },
-    {
-      title: "Shaped Candles",
-      description: "Handcrafted roses, cakes & geometric art pieces.",
-      image: "/images/IMG_4099.jpg",
-      href: "/shop?category=Mould Candles",
-    },
-    {
-      title: "Mini Candles",
-      description: "Pocket-sized luxury for travel & gifting.",
-      image: "/images/IMG_4101.jpg",
-      href: "/shop?category=Mini Jar",
-    },
-    {
-      title: "Large Candles",
-      description: "Statement pillars that fill entire rooms.",
-      image: "/images/IMG_4067.jpg",
-      href: "/shop?category=Concrete Pots & More",
-    },
-    {
-      title: "Raw Materials",
-      description: "Premium wax, wicks, and oils for makers.",
-      image: "/images/IMG_4187.PNG",
-      href: "/shop?category=Candle Making Materials",
-    },
-    {
-      title: "Concrete Jars",
-      description: "Architectural designs in minimalist concrete.",
-      image: "/images/IMG_4070.PNG",
-      href: "/shop?category=Concrete Jar Candles",
-    },
-    {
-      title: "The Beginner's Kit",
-      description: "All-in-one box to start your candle journey.",
-      image: "/images/IMG_4201.jpg",
-      href: "/shop?category=Candle Making Kit",
-    },
-    {
-      title: "Premium Collection",
-      description: "Exquisite scents in our signature glass vessels.",
-      image: "/images/IMG_4095.jpg",
-      href: "/shop?category=Premium Jar Candles",
-    },
-    {
-      title: "Gel & Soy Blends",
-      description: "A unique fusion of clarity and creamy wax.",
-      image: "/images/IMG_4133.jpg",
-      href: "/shop?category=Gel&Soy Jar",
-    },
-  ];
+  const { scrollYProgress: topProgress } = useScroll({
+    target: topCollageRef,
+    offset: ["start end", "end start"],
+  });
+
+  const { scrollYProgress: bottomProgress } = useScroll({
+    target: bottomCollageRef,
+    offset: ["start end", "end start"],
+  });
+
+  const springCfg = { stiffness: 65, damping: 24, mass: 0.7 };
+  const floatingY = useSpring(useTransform(topProgress, [0, 1], [32, -32]), springCfg);
+  const smallSquareY = useSpring(useTransform(bottomProgress, [0, 1], [22, -22]), springCfg);
+  const tallPhotoY = useSpring(useTransform(bottomProgress, [0, 1], [-24, 24]), springCfg);
 
   return (
-    <section className="py-24 bg-creme transition-colors duration-700" id="shop">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-12 md:mb-16 gap-6">
-          <motion.div 
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1] }}
-            className="max-w-xl"
+    <section
+      id="collections"
+      className="py-[44px] md:py-[72px] lg:py-[90px] bg-creme overflow-hidden"
+    >
+      <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+        <div className="flex flex-col gap-[40px] md:gap-[68px] lg:gap-[88px]">
+          {/* Top Grid: Overlapping Left Collage + Centered Right Editorial Block */}
+          <div
+            ref={topCollageRef}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-[24px] lg:gap-[32px] xl:gap-[44px] items-center"
           >
-            <h2 className="text-3xl md:text-5xl font-serif text-black mb-4">Curated Collections</h2>
-            <p className="text-black/80 font-sans font-normal text-base md:text-lg">
-              Explore our range of hand-poured artisan candles and dedicated crafting supplies.
-            </p>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: [0.25, 1, 0.5, 1] }}
-          >
-            <Link 
-              href="/shop"
-              className="group flex items-center gap-2 text-black font-medium tracking-wide border-b border-black pb-1 hover:text-black/70 hover:border-black/70 transition-colors"
-            >
-              View All Collections
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </motion.div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-          {collections.map((col, idx) => (
-            <motion.div 
-              key={idx} 
-              custom={idx % 3}
-              variants={itemVariants}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.12 }}
-              className="flex flex-col will-change-transform"
-            >
-              <Link 
-                href={col.href}
-                className="group flex flex-col focus:outline-none"
+            <div className="relative flex items-stretch justify-end pr-[24px] pb-[20px] md:pr-0 md:pb-0">
+              <motion.div
+                initial={{ opacity: 0, y: 24, scale: 1.04 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.18 }}
+                transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+                className="relative w-full lg:mr-[100px] xl:mr-[140px] aspect-[10/11] overflow-hidden bg-surface"
               >
-                {/* Image Container */}
-                <div className="relative aspect-4/5 w-full rounded-none overflow-hidden bg-black/5 mb-4 border border-black/10 shadow-xs transition-all duration-500 group-hover:shadow-lg group-hover:border-black/25">
-                  <Image 
-                    src={col.image} 
-                    alt={col.title}
-                    fill
-                    loading="lazy"
-                    quality={80}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transform-gpu transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
-                </div>
+                <Image
+                  src="/images/IMG_4545.jpg"
+                  alt="Mix Flower Bouquet signature candle"
+                  fill
+                  loading="lazy"
+                  quality={85}
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover object-center"
+                />
+              </motion.div>
 
-                {/* Text below Image */}
-                <div className="flex flex-col gap-1.5 px-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-xl md:text-2xl font-serif text-black group-hover:text-black/70 transition-colors">
-                      {col.title}
-                    </h3>
-                    <ArrowRight className="w-4.5 h-4.5 text-black/40 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 shrink-0" />
-                  </div>
-                  <p className="text-black/75 font-sans font-normal text-sm md:text-base leading-relaxed">
-                    {col.description}
-                  </p>
-                </div>
+              <motion.div
+                initial={{ opacity: 0, x: 26 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                style={{ y: floatingY }}
+                className="block absolute right-0 bottom-0 md:top-1/2 md:bottom-auto md:-translate-y-1/2 w-[38%] h-[46%] md:w-[42%] md:h-[60%] overflow-hidden bg-surface will-change-transform shadow-sm border-2 border-creme md:border-0"
+              >
+                <Image
+                  src="/images/IMG_4148.jpg"
+                  alt="Acanthus pillar sculpted candle"
+                  fill
+                  loading="lazy"
+                  quality={80}
+                  sizes="320px"
+                  className="object-cover object-center"
+                />
+              </motion.div>
+            </div>
+
+            <div className="w-full max-w-[570px] mx-auto flex flex-col items-center justify-center text-center gap-[16px] lg:gap-[20px]">
+              <span className="font-sans text-[16px] text-ink leading-[1.2]">
+                Curated Collection
+              </span>
+
+              <SplitHeading
+                as="h2"
+                text="Fresh out the studio new styles crafted every week"
+                className="font-serif text-[26px] sm:text-[34px] lg:text-[40px] font-normal leading-[1.2] text-ink"
+              />
+
+              <p className="font-sans text-[15px] sm:text-[16px] text-ink/85 leading-[1.4]">
+                Discover new candle designs, comforting fragrances, and beautifully poured vessels created to bring warmth, character, and atmosphere into your home.
+              </p>
+
+              <Link
+                href="/shop"
+                className="all-link font-sans font-medium text-[16px] text-ink leading-[1.2]"
+              >
+                Shop the collection
               </Link>
+            </div>
+          </div>
+
+          {/* Bottom Grid: Statement Top-Right + Small Square Bottom-Left | Tall Photo Right */}
+          <div
+            ref={bottomCollageRef}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-[24px] lg:gap-[32px] xl:gap-[44px] items-stretch"
+          >
+            <div className="flex flex-col justify-between items-start gap-[30px]">
+              <div className="w-full max-w-[680px] lg:mt-[70px] xl:mt-[100px] lg:self-end text-center flex flex-col items-center gap-[20px]">
+                <SplitHeading
+                  as="h3"
+                  text="From calming lavender to warm amber and woodland notes, find a candle that fits your space and your mood."
+                  className="font-serif text-[26px] sm:text-[32px] lg:text-[40px] font-normal leading-[1.2] text-ink"
+                />
+              </div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                style={{ y: smallSquareY }}
+                className="relative w-[170px] h-[170px] sm:w-[240px] sm:h-[240px] lg:w-[260px] lg:h-[260px] overflow-hidden bg-surface will-change-transform"
+              >
+                <Image
+                  src="/images/IMG_4101.jpg"
+                  alt="Sunflower sculpted candle"
+                  fill
+                  loading="lazy"
+                  quality={80}
+                  sizes="260px"
+                  className="object-cover object-center"
+                />
+              </motion.div>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 1.04 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
+              className="relative aspect-[5/6] lg:min-h-[720px] w-full overflow-hidden bg-surface"
+            >
+              <motion.div
+                style={{ y: tallPhotoY }}
+                className="absolute inset-[-32px] will-change-transform"
+              >
+                <Image
+                  src="/images/IMG_4332.jpg"
+                  alt="Strawberry Jar handcrafted candle"
+                  fill
+                  loading="lazy"
+                  quality={85}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
+              </motion.div>
             </motion.div>
-          ))}
+          </div>
         </div>
       </div>
     </section>
