@@ -77,11 +77,11 @@ export default function ShowcaseTabs() {
           <AnimatePresence initial={false}>
             <motion.div
               key={activeItem.id}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={{ opacity: 0, scale: 1.03 }}
+              animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-0"
+              transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-0 will-change-[opacity,transform]"
             >
               <Image
                 src={activeItem.mainImage}
@@ -110,7 +110,7 @@ export default function ShowcaseTabs() {
                   aria-selected={isSelected}
                   aria-label={`Preview ${item.label}`}
                   onClick={() => setActiveIndex(idx)}
-                  className={`relative w-[56px] h-[56px] md:w-[80px] md:h-[80px] overflow-hidden cursor-pointer transition-all duration-300 ${
+                  className={`relative w-[56px] h-[56px] md:w-[80px] md:h-[80px] overflow-hidden cursor-pointer transition-all duration-700 ease-out ${
                     isSelected ? "opacity-100 ring-1 ring-olive" : "opacity-75 hover:opacity-100"
                   }`}
                 >
@@ -130,15 +130,15 @@ export default function ShowcaseTabs() {
         {/* Right Column: Centered Heading + Medium Photo + Quote + Link */}
         <div className="bg-creme py-[40px] md:py-[30px] px-[15px] flex flex-col items-center justify-center text-center">
           <div className="flex flex-col items-center justify-center gap-[24px] lg:gap-[30px] max-w-[460px]">
-            <div className="min-h-[64px] sm:min-h-[78px] lg:min-h-[96px] flex items-center justify-center">
-              <AnimatePresence mode="wait" initial={false}>
+            <div className="relative w-full min-h-[64px] sm:min-h-[78px] lg:min-h-[96px]">
+              <AnimatePresence initial={false}>
                 <motion.h2
                   key={activeItem.id + "-heading"}
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="font-serif text-[26px] sm:text-[32px] lg:text-[40px] font-normal leading-[1.2] text-ink"
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 flex items-center justify-center font-serif text-[26px] sm:text-[32px] lg:text-[40px] font-normal leading-[1.2] text-ink"
                 >
                   {activeItem.heading}
                 </motion.h2>
@@ -149,11 +149,11 @@ export default function ShowcaseTabs() {
               <AnimatePresence initial={false}>
                 <motion.div
                   key={activeItem.id + "-secondary"}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute inset-0"
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 1.0, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 will-change-[opacity,transform]"
                 >
                   <Image
                     src={activeItem.secondaryImage}
@@ -168,10 +168,21 @@ export default function ShowcaseTabs() {
               </AnimatePresence>
             </div>
 
-            <div className="max-w-[365px] flex flex-col items-center gap-[20px]">
-              <p className="font-sans text-[16px] sm:text-[18px] leading-[1.4] text-ink">
-                {activeItem.quote}
-              </p>
+            <div className="w-full max-w-[365px] flex flex-col items-center gap-[20px]">
+              <div className="relative w-full min-h-[96px] sm:min-h-[104px]">
+                <AnimatePresence initial={false}>
+                  <motion.p
+                    key={activeItem.id + "-quote"}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 flex items-center justify-center font-sans text-[16px] sm:text-[18px] leading-[1.4] text-ink"
+                  >
+                    {activeItem.quote}
+                  </motion.p>
+                </AnimatePresence>
+              </div>
 
               <Link
                 href={activeItem.href}
