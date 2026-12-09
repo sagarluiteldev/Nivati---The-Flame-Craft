@@ -19,7 +19,9 @@ export default function Workshops() {
     const video = videoRef.current;
     if (!video) return;
     video.muted = true;
-    void video.play().catch(() => {});
+    if (video.paused) {
+      void video.play().catch(() => {});
+    }
   }, []);
 
   return (
@@ -35,11 +37,11 @@ export default function Workshops() {
         >
           <motion.div
             style={{ y: parallaxY }}
-            className="absolute inset-[-36px] will-change-transform"
+            className="absolute inset-x-0 -top-[20px] -bottom-[20px] will-change-transform"
           >
             <video
               ref={videoRef}
-              src="/videos/Nivati%20web.mp4"
+              src="/videos/Nivati%20web.mp4?v=2"
               poster="/images/video-poster.jpg"
               autoPlay
               muted
