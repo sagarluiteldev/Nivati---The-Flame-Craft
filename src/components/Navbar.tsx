@@ -148,8 +148,12 @@ export default function Navbar({
             </Link>
           </div>
 
-          {/* Desktop Right: Pure White Segmented Cells (1px rgba(0,0,0,0.2) dividers) */}
-          <div className="pointer-events-auto hidden lg:flex items-stretch">
+          {/* Desktop Right: Transparent Adaptive Links on Dark Hero (/shop) or Segmented White Bar */}
+          <div
+            className={`pointer-events-auto hidden lg:flex items-stretch ${
+              lightLogo ? "gap-2" : ""
+            }`}
+          >
             <nav aria-label="Primary" className="flex items-stretch">
               <ul className="flex items-stretch m-0 p-0 list-none">
                 {navItems.map((item) => {
@@ -161,13 +165,21 @@ export default function Navbar({
                   return (
                     <li
                       key={item.label}
-                      className="bg-white border-r border-black/20 flex items-center"
+                      className={
+                        lightLogo
+                          ? "flex items-center"
+                          : "bg-white border-r border-black/20 flex items-center"
+                      }
                     >
                       <Link
                         href={item.href}
                         onClick={(e) => handleLinkClick(e, item.href)}
                         aria-current={isActive ? "page" : undefined}
-                        className="all-link px-[20px] py-[15px] text-[16px] font-sans font-medium text-ink leading-[1.2] block"
+                        className={
+                          lightLogo
+                            ? "all-link px-[16px] py-[10px] text-[16px] font-sans font-medium text-white leading-[1.2] block"
+                            : "all-link px-[20px] py-[15px] text-[16px] font-sans font-medium text-ink leading-[1.2] block"
+                        }
                         data-active={isActive ? "true" : undefined}
                       >
                         {item.label}
@@ -178,36 +190,50 @@ export default function Navbar({
               </ul>
             </nav>
 
-            {/* Search Cell */}
+            {/* Search Action */}
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
-              className="bg-white border-r border-black/20 p-[15px] flex items-center justify-center text-ink hover:text-olive transition-colors cursor-pointer"
+              className={
+                lightLogo
+                  ? "p-[10px] flex items-center justify-center text-white hover:opacity-75 transition-opacity cursor-pointer"
+                  : "bg-white border-r border-black/20 p-[15px] flex items-center justify-center text-ink hover:text-olive transition-colors cursor-pointer"
+              }
               aria-label="Search products"
             >
               <SearchLoupeIcon className="w-[20px] h-[20px]" />
             </button>
 
-            {/* Cart Cell */}
+            {/* Cart Action */}
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="bg-white p-[15px] relative flex items-center justify-center text-ink hover:text-olive transition-colors cursor-pointer"
+              className={
+                lightLogo
+                  ? "p-[10px] relative flex items-center justify-center text-white hover:opacity-75 transition-opacity cursor-pointer"
+                  : "bg-white p-[15px] relative flex items-center justify-center text-ink hover:text-olive transition-colors cursor-pointer"
+              }
               aria-label={`Open shopping cart (${totalCartCount} items)`}
             >
               <NavCartIcon className="w-[20px] h-[20px]" />
-              <span className="absolute top-[5px] right-[5px] min-w-[18px] h-[18px] px-1 rounded-full bg-olive text-white text-[10px] font-sans font-bold leading-[18px] text-center">
+              <span
+                className={`absolute ${
+                  lightLogo
+                    ? "top-[2px] right-[1px] bg-white text-olive"
+                    : "top-[5px] right-[5px] bg-olive text-white"
+                } min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-sans font-bold leading-[18px] text-center`}
+              >
                 {totalCartCount}
               </span>
             </button>
           </div>
 
-          {/* Mobile / Tablet Right: Segmented Action Cells */}
-          <div className="pointer-events-auto flex lg:hidden items-stretch bg-white border border-black/15">
+          {/* Mobile / Tablet Right: Clean Borderless Icon Controls */}
+          <div className="pointer-events-auto flex lg:hidden items-center gap-1">
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
-              className="w-[44px] h-[44px] border-r border-black/15 text-ink flex items-center justify-center cursor-pointer"
+              className="w-[44px] h-[44px] text-ink flex items-center justify-center cursor-pointer"
               aria-label="Search"
             >
               <SearchLoupeIcon className="w-5 h-5" />
@@ -216,11 +242,11 @@ export default function Navbar({
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="w-[44px] h-[44px] border-r border-black/15 relative text-ink flex items-center justify-center cursor-pointer"
+              className="w-[44px] h-[44px] relative text-ink flex items-center justify-center cursor-pointer"
               aria-label={`Open shopping cart (${totalCartCount} items)`}
             >
               <NavCartIcon className="w-5 h-5" />
-              <span className="absolute top-[4px] right-[4px] min-w-[16px] h-[16px] px-1 rounded-full bg-olive text-white text-[9px] font-sans font-bold leading-[16px] text-center">
+              <span className="absolute top-[5px] right-[4px] min-w-[16px] h-[16px] px-1 rounded-full bg-olive text-white text-[9px] font-sans font-bold leading-[16px] text-center">
                 {totalCartCount}
               </span>
             </button>
