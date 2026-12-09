@@ -20,10 +20,15 @@ export default function Collections() {
     offset: ["start end", "end start"],
   });
 
+  const { scrollYProgress: squareProgress } = useScroll({
+    target: bottomCollageRef,
+    offset: ["start 85%", "end 45%"],
+  });
+
   const springCfg = { stiffness: 65, damping: 24, mass: 0.7 };
   const topMainY = useSpring(useTransform(topProgress, [0, 1], [-12, 12]), springCfg);
-  const floatingY = useSpring(useTransform(topProgress, [0, 1], [8, -8]), springCfg);
-  const smallSquareX = useSpring(useTransform(bottomProgress, [0.15, 0.8], [0, 100]), springCfg);
+  const floatingY = useSpring(useTransform(topProgress, [0, 1], [10, -10]), springCfg);
+  const squareTrackX = useSpring(useTransform(squareProgress, [0, 1], ["0%", "100%"]), springCfg);
   const tallPhotoY = useSpring(useTransform(bottomProgress, [0, 1], [-14, 14]), springCfg);
 
   return (
@@ -44,7 +49,7 @@ export default function Collections() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.18 }}
                 transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                className="relative w-full md:mr-[24px] lg:mr-[32px] xl:mr-[40px] aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-surface"
+                className="relative w-full md:mr-[16px] lg:mr-[20px] xl:mr-[24px] aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-surface"
               >
                 <motion.div
                   style={{ y: topMainY }}
@@ -63,22 +68,26 @@ export default function Collections() {
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                 style={{ y: floatingY }}
-                className="hidden md:block absolute right-0 bottom-[16px] lg:bottom-[24px] w-[38%] lg:w-[40%] aspect-[4/5] overflow-hidden bg-surface will-change-transform shadow-sm"
+                className="hidden md:block absolute right-0 -bottom-[20px] lg:-bottom-[28px] w-[38%] lg:w-[40%] aspect-[4/5] will-change-transform z-10"
               >
-                <Image
-                  src="/images/IMG_4148.jpg"
-                  alt="Acanthus pillar sculpted candle"
-                  fill
-                  loading="lazy"
-                  quality={80}
-                  sizes="320px"
-                  className="object-cover object-center"
-                />
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  className="relative w-full h-full overflow-hidden bg-surface shadow-sm"
+                >
+                  <Image
+                    src="/images/IMG_4148.jpg"
+                    alt="Acanthus pillar sculpted candle"
+                    fill
+                    loading="lazy"
+                    quality={80}
+                    sizes="320px"
+                    className="object-cover object-center"
+                  />
+                </motion.div>
               </motion.div>
             </div>
 
@@ -120,24 +129,30 @@ export default function Collections() {
                 />
               </div>
 
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-                style={{ x: smallSquareX }}
-                className="hidden md:block relative w-[190px] h-[190px] lg:w-[240px] lg:h-[240px] xl:w-[260px] xl:h-[260px] overflow-hidden bg-surface will-change-transform"
-              >
-                <Image
-                  src="/images/IMG_4101.jpg"
-                  alt="Sunflower sculpted candle"
-                  fill
-                  loading="lazy"
-                  quality={80}
-                  sizes="260px"
-                  className="object-cover object-center"
-                />
-              </motion.div>
+              <div className="hidden md:block w-full overflow-x-clip">
+                <motion.div
+                  style={{ x: squareTrackX }}
+                  className="w-[calc(100%-190px)] lg:w-[calc(100%-240px)] xl:w-[calc(100%-260px)] will-change-transform"
+                >
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                    className="relative w-[190px] h-[190px] lg:w-[240px] lg:h-[240px] xl:w-[260px] xl:h-[260px] overflow-hidden bg-surface"
+                  >
+                    <Image
+                      src="/images/IMG_4101.jpg"
+                      alt="Sunflower sculpted candle"
+                      fill
+                      loading="lazy"
+                      quality={80}
+                      sizes="260px"
+                      className="object-cover object-center"
+                    />
+                  </motion.div>
+                </motion.div>
+              </div>
             </div>
 
             <motion.div
