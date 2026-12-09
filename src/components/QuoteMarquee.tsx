@@ -76,7 +76,15 @@ export default function QuoteMarquee() {
               &ldquo;Many candles smell great when lit, but our candle delivers ambiance, comfort, and lasting memories.&rdquo;
             </p>
 
-            <div className="marquee-group overflow-hidden py-1 sm:py-2">
+            <div
+              className="marquee-group overflow-hidden py-1 sm:py-2"
+              style={{
+                maskImage:
+                  "linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 5%, black 12%, black 88%, rgba(0, 0, 0, 0.35) 95%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 5%, black 12%, black 88%, rgba(0, 0, 0, 0.35) 95%, transparent 100%)",
+              }}
+            >
               <div
                 className="animate-marquee items-center"
                 style={{ "--marquee-duration": "36s" } as React.CSSProperties}
