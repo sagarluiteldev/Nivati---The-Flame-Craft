@@ -4,23 +4,24 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import SplitHeading from "@/components/SplitHeading";
 
 interface ShowcaseItem {
   id: string;
   label: string;
+  heading: string;
   mainImage: string;
   secondaryImage: string;
   quote: string;
   href: string;
 }
 
-const AUTO_ADVANCE_MS = 2000;
+const AUTO_ADVANCE_MS = 3000;
 
 const showcaseItems: ShowcaseItem[] = [
   {
     id: "diy-kits",
     label: "DIY Making Kits",
+    heading: "Craft Your Own Candles at Home",
     mainImage: "/images/IMG_4201.jpg",
     secondaryImage: "/images/IMG_4187.PNG",
     quote:
@@ -30,6 +31,7 @@ const showcaseItems: ShowcaseItem[] = [
   {
     id: "concrete-jars",
     label: "Concrete Jars",
+    heading: "Handmade Candles for Every Moment",
     mainImage: "/images/IMG_4067.jpg",
     secondaryImage: "/images/IMG_4069.jpg",
     quote:
@@ -39,6 +41,7 @@ const showcaseItems: ShowcaseItem[] = [
   {
     id: "gel-soy",
     label: "Gel & Soy Blends",
+    heading: "Artisan Gel & Soy Wax Candles",
     mainImage: "/images/IMG_4136.jpg",
     secondaryImage: "/images/IMG_4326.jpg",
     quote:
@@ -127,11 +130,20 @@ export default function ShowcaseTabs() {
         {/* Right Column: Centered Heading + Medium Photo + Quote + Link */}
         <div className="bg-creme py-[40px] md:py-[30px] px-[15px] flex flex-col items-center justify-center text-center">
           <div className="flex flex-col items-center justify-center gap-[24px] lg:gap-[30px] max-w-[460px]">
-            <SplitHeading
-              as="h2"
-              text="Handmade Candles for Every Moment"
-              className="font-serif text-[26px] sm:text-[32px] lg:text-[40px] font-normal leading-[1.2] text-ink"
-            />
+            <div className="min-h-[64px] sm:min-h-[78px] lg:min-h-[96px] flex items-center justify-center">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.h2
+                  key={activeItem.id + "-heading"}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="font-serif text-[26px] sm:text-[32px] lg:text-[40px] font-normal leading-[1.2] text-ink"
+                >
+                  {activeItem.heading}
+                </motion.h2>
+              </AnimatePresence>
+            </div>
 
             <div className="relative w-[220px] h-[270px] sm:w-[320px] sm:h-[395px] lg:w-[350px] lg:h-[430px] overflow-hidden bg-surface shrink-0">
               <AnimatePresence initial={false}>
