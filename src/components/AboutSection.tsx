@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -23,40 +23,53 @@ const detailThumbnails = [
 
 export default function AboutSection() {
   const photoRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    if (video.paused) {
+      void video.play().catch(() => {});
+    }
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: photoRef,
     offset: ["start end", "end start"],
   });
 
-  const rawY = useTransform(scrollYProgress, [0, 1], [-16, 16]);
+  const rawY = useTransform(scrollYProgress, [0, 1], [-14, 14]);
   const parallaxY = useSpring(rawY, { stiffness: 70, damping: 24, mass: 0.6 });
 
   return (
     <section id="about" className="bg-creme">
       <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-[24px] lg:gap-[32px] xl:gap-[44px] items-center">
-          {/* Left Column: Full-Square Lifestyle Photo with Fluid Reveal & Parallax */}
+          {/* Left Column: 3:4 Looping Candle Video with Fluid Reveal & Parallax */}
           <motion.div
             ref={photoRef}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, amount: 0.18 }}
             transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
-            className="relative aspect-square w-full overflow-hidden bg-surface"
+            className="relative aspect-[3/4] w-full max-w-[440px] lg:max-w-[500px] xl:max-w-[540px] mx-auto overflow-hidden bg-surface"
           >
             <motion.div
               style={{ y: parallaxY }}
-              className="absolute inset-[-36px] will-change-transform"
+              className="absolute inset-x-0 -top-[20px] -bottom-[20px] will-change-transform"
             >
-              <Image
-                src="/images/process_making_new.jpg"
-                alt="Artisan pouring Nivati scented soy wax candle"
-                fill
-                loading="lazy"
-                quality={85}
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover object-center"
+              <video
+                ref={videoRef}
+                src="/videos/Burning%20candle.mp4"
+                poster="/images/about-poster.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-label="Glowing Nivati candle in a handcrafted concrete bowl"
+                className="w-full h-full object-cover object-center"
               />
             </motion.div>
           </motion.div>
