@@ -57,16 +57,16 @@ export default function ShopContent({ products }: ShopContentProps) {
     <main className="relative min-h-screen flex flex-col bg-creme">
       <Navbar lightLogo />
 
-      {/* Exact Aroma Studio Inner Banner Section (15-all-products-top.png) */}
-      <section className="relative pt-[136px] pb-[52px] md:pt-[220px] md:pb-[100px] lg:pt-[260px] lg:pb-[100px] overflow-hidden bg-olive-deep">
+      {/* Inner Banner Section */}
+      <section className="relative h-[300px] sm:h-[380px] md:h-[460px] lg:h-[560px] pt-[64px] lg:pt-[80px] flex items-center justify-center overflow-hidden bg-olive-deep">
         <Image
           src="/images/shop-banner.jpg"
           alt="Nivati artisanal candles collection"
           fill
           priority
-          quality={85}
+          quality={95}
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-[50%_62%]"
         />
         <div
           className="absolute inset-0 pointer-events-none"

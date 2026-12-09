@@ -16,8 +16,8 @@ const detailThumbnails = [
     alt: "Dried flower botanical jar candle",
   },
   {
-    src: "/images/IMG_4084.jpg",
-    alt: "Rose bouquet handcrafted soy candle",
+    src: "/images/IMG_4075.jpg",
+    alt: "Starfish concrete jar candle crafted by Nivati",
   },
 ];
 
