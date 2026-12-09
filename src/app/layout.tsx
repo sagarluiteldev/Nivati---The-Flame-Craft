@@ -77,9 +77,9 @@ export const metadata: Metadata = {
       "Hand poured artisan candles made from natural soy and gel wax. Explore signature scents, concrete jars, and DIY candle making kits.",
     images: [
       {
-        url: "/images/IMG_4136.jpg",
-        width: 1200,
-        height: 630,
+        url: "/images/shop-banner.jpg",
+        width: 2048,
+        height: 876,
         alt: "Nivati Hand Poured Scented Candles",
       },
     ],
@@ -89,30 +89,31 @@ export const metadata: Metadata = {
     title: "Nivati, The Flame Craft",
     description:
       "Artisanal hand poured soy scented candles and mindful candle crafting kits in Nepal.",
-    images: ["/images/IMG_4136.jpg"],
+    images: ["/images/shop-banner.jpg"],
   },
   robots: {
     index: true,
     follow: true,
+    "max-image-preview": "none",
     googleBot: {
       index: true,
       follow: true,
       "max-video-preview": -1,
-      "max-image-preview": "large",
+      "max-image-preview": "none",
       "max-snippet": -1,
     },
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
-      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
-      { url: "/favicon-192x192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon.png", sizes: "512x512", type: "image/png" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/favicon-48x48.png?v=2", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png?v=2", sizes: "96x96", type: "image/png" },
+      { url: "/favicon-192x192.png?v=2", sizes: "192x192", type: "image/png" },
+      { url: "/icon.png?v=2", sizes: "512x512", type: "image/png" },
     ],
-    shortcut: "/favicon.ico",
+    shortcut: "/favicon.ico?v=2",
     apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      { url: "/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" },
     ],
   },
 };
@@ -127,9 +128,8 @@ const jsonLd = {
       url: "https://nivaticandles.com",
       logo: {
         "@type": "ImageObject",
-        url: "https://nivaticandles.com/images/logo.png",
+        url: "https://nivaticandles.com/images/logo.png?v=2",
       },
-      image: "https://nivaticandles.com/images/IMG_4136.jpg",
       description:
         "Artisanal candle studio creating hand poured natural soy and gel wax candles, customized scents, and DIY candle making kits.",
       telephone: "+9779842003249",
