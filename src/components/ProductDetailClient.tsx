@@ -176,7 +176,7 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                 ))}
               </div>
               <span className="text-xs font-sans text-ink/55 uppercase tracking-wider">
-                Hand-Poured in Kathmandu
+                Hand-Poured in Pokhara
               </span>
             </div>
 
@@ -321,7 +321,7 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
             </div>
 
             <p className="text-xs font-sans text-ink/55 mt-4 leading-relaxed">
-              Prepared fresh in 1–2 business days. Fast delivery across Kathmandu Valley &amp; nationwide shipping across Nepal.
+              Prepared fresh in 1–2 business days. Fast delivery in Pokhara &amp; nationwide shipping across Nepal.
             </p>
           </motion.div>
         </div>

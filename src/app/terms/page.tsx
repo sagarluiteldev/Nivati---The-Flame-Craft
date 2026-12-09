@@ -61,7 +61,7 @@ export default function TermsPage() {
             <h2 className="text-2xl font-serif text-olive mb-3">5. Governing Law</h2>
             <p>
               These Terms of Service are governed by and construed in accordance with the laws of Nepal. 
-              Any disputes arising out of your use of this site or purchase of products shall be resolved in the competent courts of Kathmandu, Nepal.
+              Any disputes arising out of your use of this site or purchase of products shall be resolved in the competent courts of Pokhara, Nepal.
             </p>
           </section>
         </div>

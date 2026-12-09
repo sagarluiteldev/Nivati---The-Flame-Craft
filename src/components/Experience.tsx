@@ -20,7 +20,7 @@ const reasons = [
     icon: SupportHeadsetIcon,
     title: "Personal Scent Guidance",
     description:
-      "Questions about fragrance, custom colors, or candle care? Reach our Kathmandu studio team directly via WhatsApp anytime.",
+      "Questions about fragrance, custom colors, or candle care? Reach our Pokhara studio team directly via WhatsApp anytime.",
   },
   {
     icon: CandleIcon,

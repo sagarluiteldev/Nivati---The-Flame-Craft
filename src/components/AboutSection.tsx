@@ -29,7 +29,7 @@ export default function AboutSection() {
     offset: ["start end", "end start"],
   });
 
-  const rawY = useTransform(scrollYProgress, [0, 1], [-28, 28]);
+  const rawY = useTransform(scrollYProgress, [0, 1], [-16, 16]);
   const parallaxY = useSpring(rawY, { stiffness: 70, damping: 24, mass: 0.6 });
 
   return (
@@ -39,10 +39,10 @@ export default function AboutSection() {
           {/* Left Column: Full-Square Lifestyle Photo with Fluid Reveal & Parallax */}
           <motion.div
             ref={photoRef}
-            initial={{ opacity: 0, scale: 1.05 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true, amount: 0.18 }}
-            transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
             className="relative aspect-square w-full overflow-hidden bg-surface"
           >
             <motion.div

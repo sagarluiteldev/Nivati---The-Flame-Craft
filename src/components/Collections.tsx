@@ -21,9 +21,10 @@ export default function Collections() {
   });
 
   const springCfg = { stiffness: 65, damping: 24, mass: 0.7 };
-  const floatingY = useSpring(useTransform(topProgress, [0, 1], [32, -32]), springCfg);
-  const smallSquareY = useSpring(useTransform(bottomProgress, [0, 1], [22, -22]), springCfg);
-  const tallPhotoY = useSpring(useTransform(bottomProgress, [0, 1], [-24, 24]), springCfg);
+  const topMainY = useSpring(useTransform(topProgress, [0, 1], [-16, 16]), springCfg);
+  const floatingY = useSpring(useTransform(topProgress, [0, 1], [18, -18]), springCfg);
+  const smallSquareY = useSpring(useTransform(bottomProgress, [0, 1], [14, -14]), springCfg);
+  const tallPhotoY = useSpring(useTransform(bottomProgress, [0, 1], [-16, 16]), springCfg);
 
   return (
     <section
@@ -32,37 +33,42 @@ export default function Collections() {
     >
       <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         <div className="flex flex-col gap-[40px] md:gap-[68px] lg:gap-[88px]">
-          {/* Top Grid: Overlapping Left Collage + Centered Right Editorial Block */}
+          {/* Top Grid: Collage Left (IMG_4148 hidden on mobile) + Centered Right Editorial Block */}
           <div
             ref={topCollageRef}
             className="grid grid-cols-1 lg:grid-cols-2 gap-[24px] lg:gap-[32px] xl:gap-[44px] items-center"
           >
-            <div className="relative flex items-stretch justify-end pr-[24px] pb-[20px] md:pr-0 md:pb-0">
+            <div className="relative flex items-stretch justify-end">
               <motion.div
-                initial={{ opacity: 0, y: 24, scale: 1.04 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.18 }}
-                transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                 className="relative w-full lg:mr-[100px] xl:mr-[140px] aspect-[10/11] overflow-hidden bg-surface"
               >
-                <Image
-                  src="/images/IMG_4545.jpg"
-                  alt="Mix Flower Bouquet signature candle"
-                  fill
-                  loading="lazy"
-                  quality={85}
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-center"
-                />
+                <motion.div
+                  style={{ y: topMainY }}
+                  className="absolute inset-[-36px] will-change-transform"
+                >
+                  <Image
+                    src="/images/IMG_4088.jpg"
+                    alt="Rose Bloom sculptural soy wax candles on emerald marble"
+                    fill
+                    loading="lazy"
+                    quality={85}
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover object-center"
+                  />
+                </motion.div>
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, x: 26 }}
+                initial={{ opacity: 0, x: 24 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                 style={{ y: floatingY }}
-                className="block absolute right-0 bottom-0 md:top-1/2 md:bottom-auto md:-translate-y-1/2 w-[38%] h-[46%] md:w-[42%] md:h-[60%] overflow-hidden bg-surface will-change-transform shadow-sm border-2 border-creme md:border-0"
+                className="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 w-[42%] h-[60%] overflow-hidden bg-surface will-change-transform shadow-sm"
               >
                 <Image
                   src="/images/IMG_4148.jpg"
@@ -100,7 +106,7 @@ export default function Collections() {
             </div>
           </div>
 
-          {/* Bottom Grid: Statement Top-Right + Small Square Bottom-Left | Tall Photo Right */}
+          {/* Bottom Grid: Statement + Desktop-only Small Square (IMG_4101) Left | Tall Photo Right */}
           <div
             ref={bottomCollageRef}
             className="grid grid-cols-1 lg:grid-cols-2 gap-[24px] lg:gap-[32px] xl:gap-[44px] items-stretch"
@@ -120,7 +126,7 @@ export default function Collections() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
                 style={{ y: smallSquareY }}
-                className="relative w-[170px] h-[170px] sm:w-[240px] sm:h-[240px] lg:w-[260px] lg:h-[260px] overflow-hidden bg-surface will-change-transform"
+                className="hidden md:block relative w-[240px] h-[240px] lg:w-[260px] lg:h-[260px] overflow-hidden bg-surface will-change-transform"
               >
                 <Image
                   src="/images/IMG_4101.jpg"
@@ -135,19 +141,19 @@ export default function Collections() {
             </div>
 
             <motion.div
-              initial={{ opacity: 0, y: 24, scale: 1.04 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
               className="relative aspect-[5/6] lg:min-h-[720px] w-full overflow-hidden bg-surface"
             >
               <motion.div
                 style={{ y: tallPhotoY }}
-                className="absolute inset-[-32px] will-change-transform"
+                className="absolute inset-[-36px] will-change-transform"
               >
                 <Image
-                  src="/images/IMG_4332.jpg"
-                  alt="Strawberry Jar handcrafted candle"
+                  src="/images/Gemini_Generated_Image_l7umx8l7umx8l7um 2.jpg"
+                  alt="Daisy jar scented candle glowing in sunlit studio"
                   fill
                   loading="lazy"
                   quality={85}

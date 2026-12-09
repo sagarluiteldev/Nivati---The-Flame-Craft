@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     "Nivati",
     "Nivati candles",
     "hand poured candles Nepal",
-    "scented candles Kathmandu",
+    "scented candles Pokhara",
     "soy wax candles",
     "candle making kit Nepal",
     "artisan candles",
@@ -141,7 +141,7 @@ const jsonLd = {
       ],
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Kathmandu",
+        addressLocality: "Pokhara",
         addressCountry: "NP",
       },
     },

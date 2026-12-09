@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Shipping & Delivery Policy | Nivati",
-  description: "Learn about Nivati's hand-poured candle order processing, Kathmandu Valley deliveries, nationwide shipping rates, and care guidelines.",
+  description: "Learn about Nivati's hand-poured candle order processing from our Pokhara studio, Pokhara deliveries, nationwide shipping rates, and care guidelines.",
 };
 
 export default function ShippingPolicyPage() {
@@ -46,12 +46,12 @@ export default function ShippingPolicyPage() {
             <h2 className="text-2xl font-serif text-olive mb-4">Delivery Times & Coverage</h2>
             <div className="space-y-4">
               <div>
-                <h3 className="font-semibold text-olive mb-1">Kathmandu Valley (Inside Ring Road & Surrounding Areas)</h3>
-                <p>Deliveries within the Kathmandu Valley typically arrive within <strong>1 to 2 business days</strong> after processing is complete.</p>
+                <h3 className="font-semibold text-olive mb-1">Pokhara Valley (Lakeside, city areas &amp; surrounding wards)</h3>
+                <p>Deliveries within Pokhara typically arrive within <strong>1 to 2 business days</strong> after processing is complete.</p>
               </div>
               <div>
-                <h3 className="font-semibold text-olive mb-1">Nationwide Shipping (Outside Kathmandu Valley)</h3>
-                <p>For orders shipped outside the Kathmandu Valley, delivery times vary by destination, generally taking <strong>3 to 5 business days</strong>.</p>
+                <h3 className="font-semibold text-olive mb-1">Nationwide Shipping (Kathmandu Valley &amp; Across Nepal)</h3>
+                <p>For orders shipped outside Pokhara—including Kathmandu, Lalitpur, Bhaktapur, and nationwide destinations—delivery generally takes <strong>2 to 5 business days</strong>.</p>
               </div>
             </div>
           </section>
@@ -67,10 +67,10 @@ export default function ShippingPolicyPage() {
                 <h3 className="font-semibold text-olive text-lg mb-2">1. Delivery Location & Distance</h3>
                 <ul className="list-disc list-inside space-y-2 pl-2 text-olive/80">
                   <li>
-                    <strong>Kathmandu Valley (Kathmandu, Lalitpur, Bhaktapur):</strong> Standard local courier rates apply based on your exact municipal area and distance from our workshop (inside vs. outside the Ring Road).
+                    <strong>Pokhara Local Delivery:</strong> Standard local courier rates apply based on your area and distance from our Pokhara studio.
                   </li>
                   <li>
-                    <strong>Major Out-of-Valley Cities (Pokhara, Chitwan, Butwal, Biratnagar, Dharan, etc.):</strong> Dispatched via regional express courier services with regional hub-to-door delivery.
+                    <strong>Major Cities (Kathmandu, Lalitpur, Bhaktapur, Chitwan, Butwal, Biratnagar, etc.):</strong> Dispatched from Pokhara via regional express courier partners with door-to-door delivery.
                   </li>
                   <li>
                     <strong>Remote & District Headquarter Destinations:</strong> Dispatched via domestic transport partners. Delivery time and rates depend on local transport connectivity.

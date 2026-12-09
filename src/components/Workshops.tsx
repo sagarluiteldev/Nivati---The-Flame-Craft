@@ -12,7 +12,7 @@ export default function Workshops() {
     offset: ["start end", "end start"],
   });
 
-  const rawY = useTransform(scrollYProgress, [0, 1], [-28, 28]);
+  const rawY = useTransform(scrollYProgress, [0, 1], [-16, 16]);
   const parallaxY = useSpring(rawY, { stiffness: 70, damping: 24, mass: 0.6 });
 
   useEffect(() => {
@@ -27,10 +27,10 @@ export default function Workshops() {
       <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         <motion.div
           ref={containerRef}
-          initial={{ opacity: 0.85, scale: 1.03 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0.85 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="relative w-full h-[240px] min-[420px]:h-[280px] sm:h-[420px] lg:h-[520px] overflow-hidden bg-white"
         >
           <motion.div

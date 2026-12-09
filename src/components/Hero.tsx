@@ -14,7 +14,7 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const rawRightY = useTransform(scrollYProgress, [0, 1], [0, 72]);
+  const rawRightY = useTransform(scrollYProgress, [0, 1], [-18, 18]);
   const rightY = useSpring(rawRightY, { stiffness: 70, damping: 24, mass: 0.6 });
 
   return (
@@ -66,11 +66,8 @@ export default function Hero() {
           {/* Right Column: Edge-Aligned Tall Candle Photography with Smooth Scroll Parallax */}
           <div className="relative min-h-[380px] sm:min-h-[500px] lg:min-h-[680px] xl:min-h-[720px] w-full overflow-hidden">
             <motion.div
-              initial={{ opacity: 0.85, scale: 1.08 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.25, ease: [0.16, 1, 0.3, 1] }}
               style={{ y: rightY }}
-              className="absolute inset-x-0 -top-[48px] -bottom-[48px] will-change-transform"
+              className="absolute inset-[-36px] will-change-transform"
             >
               <Image
                 src="/images/IMG_4143.jpg"

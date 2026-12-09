@@ -110,10 +110,24 @@ export default function Navbar({
         <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
       )}
 
-      {/* Transparent Absolute Header */}
-      <header className="absolute top-0 left-0 right-0 z-20 pointer-events-none py-[20px] lg:py-[30px]">
-        <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 flex items-center justify-between gap-[20px]">
-          {/* Left: Brand Logo (50% larger) + Baseline-Aligned Nivati Wordmark */}
+      {/* Click-away backdrop for mobile dropdown menu */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="fixed inset-0 z-30 bg-black/20 backdrop-blur-[1px] lg:hidden"
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Fixed Mobile Header / Transparent Desktop Header */}
+      <header className="fixed lg:absolute top-0 left-0 right-0 z-40 pointer-events-none bg-white/95 backdrop-blur-md border-b border-black/10 lg:bg-transparent lg:backdrop-blur-none lg:border-b-0">
+        <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-[12px] lg:py-[30px] flex items-center justify-between gap-[20px]">
+          {/* Left: Brand Logo */}
           <div className="pointer-events-auto">
             <Link
               href="/"
@@ -127,8 +141,8 @@ export default function Navbar({
                 width={56}
                 height={56}
                 priority
-                className={`h-[48px] w-[48px] sm:h-[56px] sm:w-[56px] object-contain shrink-0 ${
-                  lightLogo ? "brightness-0 invert" : ""
+                className={`h-[44px] w-[44px] sm:h-[48px] sm:w-[48px] lg:h-[56px] lg:w-[56px] object-contain shrink-0 ${
+                  lightLogo ? "lg:brightness-0 lg:invert" : ""
                 }`}
               />
             </Link>
@@ -218,95 +232,81 @@ export default function Navbar({
               aria-label="Toggle navigation menu"
               aria-expanded={isMobileMenuOpen}
             >
-              <Menu className="w-5 h-5" aria-hidden="true" />
+              {isMobileMenuOpen ? (
+                <X className="w-5 h-5" aria-hidden="true" />
+              ) : (
+                <Menu className="w-5 h-5" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
-      </header>
 
-      {/* Mobile Dropdown / Fullscreen Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            ref={mobileMenuRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile Navigation"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 bg-white px-5 py-6 lg:hidden flex flex-col pointer-events-auto"
-          >
-            <div className="flex items-center justify-between border-b border-black/15 pb-4">
-              <Link
-                href="/"
-                onClick={() => setIsMobileMenuOpen(false)}
-                aria-label="Nivati Home"
-                className="inline-flex items-center"
+        {/* Mobile Nav Menu Opening Smoothly Directly Below Header */}
+        <AnimatePresence initial={false}>
+          {isMobileMenuOpen && (
+            <motion.div
+              ref={mobileMenuRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile Navigation"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:hidden overflow-hidden bg-white border-t border-black/10 shadow-[0_18px_40px_rgba(24,34,25,0.12)] pointer-events-auto"
+            >
+              <motion.div
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                className="px-4 sm:px-6 pt-2 pb-5 flex flex-col"
               >
-                <Image
-                  src="/images/logo.png"
-                  alt="Nivati"
-                  width={48}
-                  height={48}
-                  className="h-[48px] w-[48px] object-contain shrink-0"
-                />
-              </Link>
+                <nav aria-label="Mobile" className="flex flex-col">
+                  {navItems.map((item) => {
+                    const isActive =
+                      item.href === "/"
+                        ? pathname === "/"
+                        : !item.href.startsWith("/#") && pathname.startsWith(item.href);
 
-              <button
-                type="button"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="w-11 h-11 flex items-center justify-center text-ink cursor-pointer"
-                aria-label="Close navigation menu"
-              >
-                <X className="w-6 h-6" aria-hidden="true" />
-              </button>
-            </div>
+                    return (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        onClick={(e) => {
+                          setIsMobileMenuOpen(false);
+                          handleLinkClick(e, item.href);
+                        }}
+                        className={`py-3 border-b border-black/10 font-serif text-[19px] leading-[1.2] transition-colors ${
+                          isActive ? "text-olive" : "text-ink"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                </nav>
 
-            <nav aria-label="Mobile" className="flex flex-col mt-4">
-              {navItems.map((item) => {
-                const isActive =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : !item.href.startsWith("/#") && pathname.startsWith(item.href);
-
-                return (
+                <div className="pt-4 flex flex-col gap-3">
                   <Link
-                    key={item.label}
-                    href={item.href}
-                    onClick={(e) => {
-                      setIsMobileMenuOpen(false);
-                      handleLinkClick(e, item.href);
-                    }}
-                    className={`py-3.5 border-b border-black/10 font-serif text-[20px] leading-[1.2] ${
-                      isActive ? "text-olive" : "text-ink"
-                    }`}
+                    href="/shop"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="w-full py-3.5 bg-olive text-creme text-center font-sans text-sm font-medium tracking-wide"
                   >
-                    {item.label}
+                    Shop All Candles
                   </Link>
-                );
-              })}
-            </nav>
-
-            <div className="mt-auto pt-6 flex flex-col gap-3">
-              <Link
-                href="/shop"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full py-4 bg-olive text-creme text-center font-sans text-base font-medium"
-              >
-                Shop All Candles
-              </Link>
-              <div className="flex items-center justify-between text-xs font-sans text-ink/60 pt-1">
-                <span>Hand-poured in Kathmandu</span>
-                <a href="tel:+9779842003249" className="underline">
-                  +977 9842003249
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                  <div className="flex items-center justify-between text-xs font-sans text-ink/60 pt-1">
+                    <span>Hand-poured in Pokhara</span>
+                    <a href="tel:+9779842003249" className="underline">
+                      +977 9842003249
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
     </>
   );
 }

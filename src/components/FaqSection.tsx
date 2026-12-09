@@ -28,7 +28,7 @@ const faqs = [
   {
     question: "How are Nivati candles packaged and delivered?",
     answer:
-      "Each candle is carefully packed in eco-conscious protective wrapping to safeguard glass and concrete vessels during Kathmandu Valley (1–2 days) and nationwide (3–5 days) delivery.",
+      "Each candle is carefully packed in eco-conscious protective wrapping to safeguard glass and concrete vessels during local Pokhara (1–2 days) and nationwide (2–5 days) delivery.",
   },
 ];
 
