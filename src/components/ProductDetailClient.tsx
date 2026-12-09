@@ -176,7 +176,7 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                 ))}
               </div>
               <span className="text-xs font-sans text-ink/55 uppercase tracking-wider">
-                Hand-Poured in Pokhara
+                Hand Poured in Pokhara
               </span>
             </div>
 
@@ -218,7 +218,7 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                 <span className="block text-[10px] uppercase tracking-[0.2em] text-ink/50 mb-1">
                   CRAFT
                 </span>
-                <span className="font-serif text-sm text-ink">Small-Batch Soy</span>
+                <span className="font-serif text-sm text-ink">Small Batch Soy</span>
               </div>
             </div>
 
@@ -316,12 +316,12 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                 className="w-full sm:flex-1 btn-mesh text-creme py-4 md:py-5 px-8 flex items-center justify-center gap-2.5 font-sans font-medium text-base cursor-pointer"
               >
                 <ShoppingBag className="w-5 h-5" />
-                <span>Add to Cart — Rs {(product.price * quantity).toFixed(0)}</span>
+                <span>Add to Cart · Rs {(product.price * quantity).toFixed(0)}</span>
               </button>
             </div>
 
             <p className="text-xs font-sans text-ink/55 mt-4 leading-relaxed">
-              Prepared fresh in 1–2 business days. Fast delivery in Pokhara &amp; nationwide shipping across Nepal.
+              Prepared fresh in 1 to 2 business days. Fast delivery in Pokhara &amp; nationwide shipping across Nepal.
             </p>
           </motion.div>
         </div>

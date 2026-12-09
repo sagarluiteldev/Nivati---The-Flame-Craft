@@ -34,7 +34,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-2xl font-serif text-olive mb-3">2. Product Authenticity & Safety</h2>
             <p>
-              All Nivati products are hand-poured and unique. Slight variations in color, texture, or finish are normal and represent the handcrafted nature of the items. 
+              All Nivati products are hand poured and unique. Slight variations in color, texture, or finish are normal and represent the handcrafted nature of the items. 
               You agree to follow safety instructions included with your candles (e.g., trimming wicks, never leaving burning candles unattended, keeping out of reach of children and pets). 
               Nivati is not liable for damages caused by improper candle usage.
             </p>
@@ -52,7 +52,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-2xl font-serif text-olive mb-3">4. Intellectual Property</h2>
             <p>
-              All content, images, designs, logo marks, and branding elements on this website are the property of Nivati — The Flame Craft. 
+              All content, images, designs, logo marks, and branding elements on this website are the property of Nivati, The Flame Craft. 
               No materials from this website may be copied, reproduced, or used without our prior written consent.
             </p>
           </section>

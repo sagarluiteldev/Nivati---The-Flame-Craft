@@ -46,7 +46,7 @@ export default function Workshops() {
               loop
               playsInline
               preload="auto"
-              aria-label="Nivati hand-poured candle studio showcase"
+              aria-label="Nivati hand poured candle studio showcase"
               className="w-full h-full object-cover object-center"
             />
           </motion.div>

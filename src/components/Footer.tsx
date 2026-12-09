@@ -211,7 +211,7 @@ export default function Footer() {
           {/* Bottom Copyright Bar with Go to Top Button */}
           <div className="py-[18px] sm:py-[20px] border-t border-creme/15 flex flex-col sm:flex-row justify-between items-center text-center sm:text-left gap-[12px] sm:gap-[16px] text-[14px] sm:text-[16px] font-medium text-creme">
             <p>
-              Copyright {new Date().getFullYear()}, Nivati — The Flame Craft. All rights reserved.
+              Copyright {new Date().getFullYear()}, Nivati, The Flame Craft. All rights reserved.
             </p>
             <button
               type="button"

@@ -28,7 +28,7 @@ export default function WholesalePage() {
             Wholesale &amp; Bulk Orders
           </h1>
           <p className="text-ink/70 font-serif italic text-base md:text-lg max-w-xl mx-auto">
-            Bring Nivati&apos;s hand-poured, mindful aromas to your store, boutique, corporate gifts, or special celebrations.
+            Bring Nivati&apos;s hand poured, mindful aromas to your store, boutique, corporate gifts, or special celebrations.
           </p>
         </div>
 
@@ -41,7 +41,7 @@ export default function WholesalePage() {
             </div>
             <h3 className="text-xl font-serif text-olive">Retail Partnerships</h3>
             <p className="text-sm text-olive/80 leading-relaxed font-sans">
-              Partner with us to stock our premium candles and beginner-friendly candle-making kits on your shelves. We offer competitive margins, low minimum order quantities (MOQ), and testers for store displays.
+              Partner with us to stock our premium candles and beginner friendly candle making kits on your shelves. We offer competitive margins, low minimum order quantities (MOQ), and testers for store displays.
             </p>
           </div>
 

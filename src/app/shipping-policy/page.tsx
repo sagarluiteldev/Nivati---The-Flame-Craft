@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Shipping & Delivery Policy | Nivati",
-  description: "Learn about Nivati's hand-poured candle order processing from our Pokhara studio, Pokhara deliveries, nationwide shipping rates, and care guidelines.",
+  description: "Learn about Nivati's hand poured candle order processing from our Pokhara studio, Pokhara deliveries, nationwide shipping rates, and care guidelines.",
 };
 
 export default function ShippingPolicyPage() {
@@ -36,7 +36,7 @@ export default function ShippingPolicyPage() {
           <section className="border-b border-olive/10 pb-8">
             <h2 className="text-2xl font-serif text-olive mb-4">Order Processing</h2>
             <p>
-              All Nivati candles and kits are hand-poured and assembled in small batches to ensure the highest quality. 
+              All Nivati candles and kits are hand poured and assembled in small batches to ensure the highest quality. 
               Please allow <strong>1 to 2 business days</strong> for us to prepare and package your order before it is handed off to our courier partners. 
               You will receive an update once your package is on its way.
             </p>
@@ -51,7 +51,7 @@ export default function ShippingPolicyPage() {
               </div>
               <div>
                 <h3 className="font-semibold text-olive mb-1">Nationwide Shipping (Kathmandu Valley &amp; Across Nepal)</h3>
-                <p>For orders shipped outside Pokhara—including Kathmandu, Lalitpur, Bhaktapur, and nationwide destinations—delivery generally takes <strong>2 to 5 business days</strong>.</p>
+                <p>For orders shipped outside Pokhara, including Kathmandu, Lalitpur, Bhaktapur, and nationwide destinations, delivery generally takes <strong>2 to 5 business days</strong>.</p>
               </div>
             </div>
           </section>
@@ -70,7 +70,7 @@ export default function ShippingPolicyPage() {
                     <strong>Pokhara Local Delivery:</strong> Standard local courier rates apply based on your area and distance from our Pokhara studio.
                   </li>
                   <li>
-                    <strong>Major Cities (Kathmandu, Lalitpur, Bhaktapur, Chitwan, Butwal, Biratnagar, etc.):</strong> Dispatched from Pokhara via regional express courier partners with door-to-door delivery.
+                    <strong>Major Cities (Kathmandu, Lalitpur, Bhaktapur, Chitwan, Butwal, Biratnagar, etc.):</strong> Dispatched from Pokhara via regional express courier partners with door to door delivery.
                   </li>
                   <li>
                     <strong>Remote & District Headquarter Destinations:</strong> Dispatched via domestic transport partners. Delivery time and rates depend on local transport connectivity.
@@ -82,7 +82,7 @@ export default function ShippingPolicyPage() {
                 <h3 className="font-semibold text-olive text-lg mb-2">2. Product Type, Weight & Fragility</h3>
                 <ul className="list-disc list-inside space-y-2 pl-2 text-olive/80">
                   <li>
-                    <strong>Signature Glass Jars & Multi-Wick Candles:</strong> These items require heavy glassware protective padding (bubble cushioning and shock-absorbent wrapping) to ensure zero breakage during transit, which influences volumetric package weight.
+                    <strong>Signature Glass Jars &amp; Multi Wick Candles:</strong> These items require heavy glassware protective padding (bubble cushioning and shock absorbent wrapping) to ensure zero breakage during transit, which influences volumetric package weight.
                   </li>
                   <li>
                     <strong>DIY Candle Making Kits & Raw Materials:</strong> Bulk wax (soy, gel, beeswax), melting pitchers, and material supplies carry greater deadweight, which falls into standard carrier weight tiers.
@@ -109,7 +109,7 @@ export default function ShippingPolicyPage() {
             <h2 className="text-2xl font-serif text-olive mb-4">Handcrafted Product Care & Weather Note</h2>
             <p>
               Because our candles are crafted from natural soy and gel waxes, they can be sensitive to extreme heat during transit. 
-              We pack all items carefully in eco-friendly insulated packaging to prevent melting. 
+              We pack all items carefully in eco friendly insulated packaging to prevent melting. 
               Please retrieve your package promptly upon delivery to prevent it from sitting in hot sun or outdoor letterboxes.
             </p>
           </section>

@@ -5,7 +5,7 @@ import { getPublicCatalogProducts } from "@/lib/catalog-server";
 
 export const metadata: Metadata = {
   title: "Shop All Collections | Nivati",
-  description: "Browse Nivati's hand-poured soy and gel candles, concrete jar candle collections, and custom candle making kits and materials.",
+  description: "Browse Nivati's hand poured soy and gel candles, concrete jar candle collections, and custom candle making kits and materials.",
 };
 
 export default async function ShopPage() {

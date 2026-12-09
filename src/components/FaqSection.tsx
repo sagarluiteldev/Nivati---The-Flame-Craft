@@ -8,7 +8,7 @@ const faqs = [
   {
     question: "What wax do you use for Nivati candles?",
     answer:
-      "Our candles are crafted with 100% natural soy wax and dual-layer gel & soy blends, paired with clean-burning cotton wicks and phthalate-free oils for a smooth, consistent burn.",
+      "Our candles are crafted with 100% natural soy wax and dual layer gel & soy blends, paired with clean burning cotton wicks and phthalate free oils for a smooth, consistent burn.",
   },
   {
     question: "Can I customize candle colors, fragrances, and messages?",
@@ -18,7 +18,7 @@ const faqs = [
   {
     question: "How should I care for my candle?",
     answer:
-      "Keep the wick trimmed to about 5mm before each burn, burn on a stable heat-safe surface, allow the first melt pool to reach the jar edges, and never leave a lit candle unattended.",
+      "Keep the wick trimmed to about 5mm before each burn, burn on a stable heat safe surface, allow the first melt pool to reach the jar edges, and never leave a lit candle unattended.",
   },
   {
     question: "What fragrance styles can I expect?",
@@ -28,7 +28,7 @@ const faqs = [
   {
     question: "How are Nivati candles packaged and delivered?",
     answer:
-      "Each candle is carefully packed in eco-conscious protective wrapping to safeguard glass and concrete vessels during local Pokhara (1–2 days) and nationwide (2–5 days) delivery.",
+      "Each candle is carefully packed in eco conscious protective wrapping to safeguard glass and concrete vessels during local Pokhara (1 to 2 days) and nationwide (2 to 5 days) delivery.",
   },
 ];
 

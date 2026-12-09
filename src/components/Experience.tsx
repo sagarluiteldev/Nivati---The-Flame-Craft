@@ -26,13 +26,13 @@ const reasons = [
     icon: CandleIcon,
     title: "Luxury candles for everyday living",
     description:
-      "From minimalist concrete soy jars to sculpted botanical pieces, every candle is hand-poured to look beautiful before, during, and after the burn.",
+      "From minimalist concrete soy jars to sculpted botanical pieces, every candle is hand poured to look beautiful before, during, and after the burn.",
   },
   {
     icon: QualitySealIcon,
     title: "Thoughtful Packaging",
     description:
-      "Each order is prepared in small batches with reusable vessels and plastic-free packaging, ready for gifting the moment it arrives.",
+      "Each order is prepared in small batches with reusable vessels and plastic free packaging, ready for gifting the moment it arrives.",
   },
 ];
 

@@ -31,7 +31,7 @@ const showcaseItems: ShowcaseItem[] = [
     mainImage: "/images/IMG_4136.jpg",
     secondaryImage: "/images/IMG_4326.jpg",
     quote:
-      "“A playful fusion of crystal-clear gel and creamy soy wax crafted for warm, soothing rituals.”",
+      "“A playful fusion of crystal clear gel and creamy soy wax crafted for warm, soothing rituals.”",
     href: "/shop?category=Gel%26Soy%20Jar",
   },
   {
@@ -40,7 +40,7 @@ const showcaseItems: ShowcaseItem[] = [
     mainImage: "/images/IMG_4201.jpg",
     secondaryImage: "/images/IMG_4187.PNG",
     quote:
-      "“Everything you need in one curated box—wax, wicks, moulds, and oils—to pour your own sanctuary.”",
+      "“Everything you need in one curated box, from wax and wicks to moulds and fragrance oils, to pour your own sanctuary.”",
     href: "/shop?category=Candle%20Making%20Kit",
   },
 ];

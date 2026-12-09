@@ -43,11 +43,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://nivaticandles.com"),
   title: {
-    default: "Nivati — The Flame Craft | Hand-Poured Scented Candles & Kits",
-    template: "%s | Nivati — The Flame Craft",
+    default: "Nivati, The Flame Craft | Hand Poured Scented Candles & Kits",
+    template: "%s | Nivati, The Flame Craft",
   },
   description:
-    "Discover Nivati's artisanal hand-poured soy and gel wax scented candles, concrete jar collections, mindful fragrance blends, and beginner-friendly candle making DIY kits.",
+    "Discover Nivati's artisanal hand poured soy and gel wax scented candles, concrete jar collections, mindful fragrance blends, and beginner friendly candle making DIY kits.",
   keywords: [
     "Nivati",
     "Nivati candles",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     "flame craft",
     "handmade soy candles",
   ],
-  authors: [{ name: "Nivati — The Flame Craft", url: "https://nivaticandles.com" }],
+  authors: [{ name: "Nivati, The Flame Craft", url: "https://nivaticandles.com" }],
   creator: "Nivati",
   publisher: "Nivati",
   applicationName: "Nivati",
@@ -71,24 +71,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://nivaticandles.com",
-    siteName: "Nivati — The Flame Craft",
-    title: "Nivati — Handcrafted Scented Candles & Crafting Kits",
+    siteName: "Nivati, The Flame Craft",
+    title: "Nivati | Handcrafted Scented Candles & Crafting Kits",
     description:
-      "Hand-poured artisan candles made from natural soy and gel wax. Explore signature scents, concrete jars, and DIY candle making kits.",
+      "Hand poured artisan candles made from natural soy and gel wax. Explore signature scents, concrete jars, and DIY candle making kits.",
     images: [
       {
         url: "/images/IMG_4136.jpg",
         width: 1200,
         height: 630,
-        alt: "Nivati Hand-Poured Scented Candles",
+        alt: "Nivati Hand Poured Scented Candles",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nivati — The Flame Craft",
+    title: "Nivati, The Flame Craft",
     description:
-      "Artisanal hand-poured soy scented candles and mindful candle crafting kits in Nepal.",
+      "Artisanal hand poured soy scented candles and mindful candle crafting kits in Nepal.",
     images: ["/images/IMG_4136.jpg"],
   },
   robots: {
@@ -123,7 +123,7 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": "https://nivaticandles.com/#organization",
-      name: "Nivati — The Flame Craft",
+      name: "Nivati, The Flame Craft",
       url: "https://nivaticandles.com",
       logo: {
         "@type": "ImageObject",
@@ -131,7 +131,7 @@ const jsonLd = {
       },
       image: "https://nivaticandles.com/images/IMG_4136.jpg",
       description:
-        "Artisanal candle studio creating hand-poured natural soy and gel wax candles, customized scents, and DIY candle making kits.",
+        "Artisanal candle studio creating hand poured natural soy and gel wax candles, customized scents, and DIY candle making kits.",
       telephone: "+9779842003249",
       email: "nivaticandles@gmail.com",
       sameAs: [
@@ -149,7 +149,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": "https://nivaticandles.com/#website",
       url: "https://nivaticandles.com",
-      name: "Nivati — The Flame Craft",
+      name: "Nivati, The Flame Craft",
       publisher: {
         "@id": "https://nivaticandles.com/#organization",
       },

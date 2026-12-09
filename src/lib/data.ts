@@ -90,7 +90,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4077.jpg"],
     tag: "",
     category: "Premium Jar Candles",
-    description: "A vibrant multi-colored rainbow candle with layered fragrances. Visually stunning and aromatic creation.",
+    description: "A vibrant multi colored rainbow candle with layered fragrances. Visually stunning and aromatic creation.",
     scentNotes: {
       top: "Citrus, Berry, Florals",
       mid: "Mixed Fruit Notes",
@@ -108,10 +108,10 @@ export const products: Product[] = [
     gallery: ["/images/moon_candle_aura.jpg", "/images/IMG_4550.jpg"],
     tag: "",
     category: ["Signature Candles", "Concrete Jar Candles"],
-    description: "A stunning moon-shaped concrete jar candle. Perfect for celestial lovers and modern minimalist spaces. Hand-poured with premium soy wax.",
+    description: "A stunning moon shaped concrete jar candle. Perfect for celestial lovers and modern minimalist spaces. Hand poured with premium soy wax.",
     scentNotes: {
       top: "Moonflower, Bergamot",
-      mid: "Night-blooming Jasmine",
+      mid: "Night blooming Jasmine",
       base: "Vanilla, Musk"
     },
   },
@@ -124,7 +124,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4075.jpg"],
     tag: "",
     category: "Concrete Jar Candles",
-    description: "A charming starfish-shaped concrete jar candle with ocean-inspired aesthetics. Brings coastal vibes to any space.",
+    description: "A charming starfish shaped concrete jar candle with ocean inspired aesthetics. Brings coastal vibes to any space.",
     scentNotes: {
       top: "Sea Salt, Citrus",
       mid: "Ocean Mist, Driftwood",
@@ -156,7 +156,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4079.jpg"],
     tag: "",
     category: "Concrete Jar Candles",
-    description: "An elegant bowl-shaped concrete vessel filled with premium scented wax. A functional art piece for your home.",
+    description: "An elegant bowl shaped concrete vessel filled with premium scented wax. A functional art piece for your home.",
     scentNotes: {
       top: "Lavender, Eucalyptus",
       mid: "Sage, Mint",
@@ -172,7 +172,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4141.jpg"],
     tag: "",
     category: "Concrete Jar Candles",
-    description: "A timeless bowl-shaped candle in concrete finish. Simple elegance with premium scent blends for everyday enjoyment.",
+    description: "A timeless bowl shaped candle in concrete finish. Simple elegance with premium scent blends for everyday enjoyment.",
     scentNotes: {
       top: "Vanilla, Amber",
       mid: "Sweet Floral, Rose",
@@ -188,7 +188,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4086.jpg"],
     tag: "",
     category: ["Signature Candles", "Concrete Jar Candles"],
-    description: "A romantic rose-infused bowl candle in concrete finish. Perfect for creating an intimate and elegant atmosphere in any room.",
+    description: "A romantic rose infused bowl candle in concrete finish. Perfect for creating an intimate and elegant atmosphere in any room.",
     scentNotes: {
       top: "Fresh Rose, Pink Peppercorn",
       mid: "Peony, Floral Blend",
@@ -204,7 +204,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4140.jpg"],
     tag: "",
     category: "Concrete Jar Candles",
-    description: "A captivating ocean-inspired bowl candle with coastal charm. Brings the refreshing essence of the sea into your home with natural scent blends.",
+    description: "A captivating ocean inspired bowl candle with coastal charm. Brings the refreshing essence of the sea into your home with natural scent blends.",
     scentNotes: {
       top: "Sea Salt, Bergamot",
       mid: "Ocean Mist, Driftwood",
@@ -236,7 +236,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4138.jpg"],
     tag: "",
     category: "Concrete Jar Candles",
-    description: "A geometric grid-patterned concrete jar with clean, modern lines. Perfect for contemporary interiors.",
+    description: "A geometric grid patterned concrete jar with clean, modern lines. Perfect for contemporary interiors.",
     scentNotes: {
       top: "Lemon, Lime",
       mid: "White Tea, Green Apple",
@@ -252,7 +252,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4067.jpg"],
     tag: "",
     category: ["Signature Candles", "Concrete Jar Candles"],
-    description: "A large nested bowl-style concrete jar candle. Perfect for statement pieces and creating dramatic ambiance.",
+    description: "A large nested bowl style concrete jar candle. Perfect for statement pieces and creating dramatic ambiance.",
     scentNotes: {
       top: "Cedarwood, Vetiver",
       mid: "Sage, Floral",
@@ -284,7 +284,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4343.jpg"],
     tag: "",
     category: "Concrete Jar Candles",
-    description: "A delightful strawberry-inspired bowl candle with fruity fragrance. Perfect for adding a pop of color and scent to your space.",
+    description: "A delightful strawberry inspired bowl candle with fruity fragrance. Perfect for adding a pop of color and scent to your space.",
     scentNotes: {
       top: "Fresh Strawberry",
       mid: "Ripe Berry, Cream",
@@ -300,7 +300,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4342.jpg"],
     tag: "",
     category: "Concrete Jar Candles",
-    description: "A botanical tulip-inspired bowl candle with elegant floral notes. Perfect for spring and celebrating nature's beauty.",
+    description: "A botanical tulip inspired bowl candle with elegant floral notes. Perfect for spring and celebrating nature's beauty.",
     scentNotes: {
       top: "Fresh Tulip, Bergamot",
       mid: "Floral Blend, Rose",
@@ -316,10 +316,10 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4643.jpg"],
     tag: "",
     category: "Concrete Jar Candles",
-    description: "A beautifully crafted heart-shaped concrete bowl candle. Perfect for romantic occasions or as a heartfelt gift to someone special.",
+    description: "A beautifully crafted heart shaped concrete bowl candle. Perfect for romantic occasions or as a heartfelt gift to someone special.",
     scentNotes: {
       top: "Vanilla, Rose",
-      mid: "Jasmine, Ylang-Ylang",
+      mid: "Jasmine, Ylang Ylang",
       base: "Sandalwood, Musk"
     },
   },
@@ -334,7 +334,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4104.jpg"],
     tag: "",
     category: "Basic Jar Candles",
-    description: "Perfect entry-sized candle in our classic jar. 100ml of pure scented luxury, ideal for testing fragrances or gifting.",
+    description: "Perfect entry sized candle in our classic jar. 100ml of pure scented luxury, ideal for testing fragrances or gifting.",
     scentNotes: {
       top: "Citrus, Bergamot",
       mid: "Floral, Rose",
@@ -369,7 +369,7 @@ export const products: Product[] = [
     description: "A unique jar candle with a secret message hidden beneath the wax. Reveal a special note as the candle burns.",
     scentNotes: {
       top: "Bergamot, Lavender",
-      mid: "Jasmine, Ylang-Ylang",
+      mid: "Jasmine, Ylang Ylang",
       base: "Sandalwood, Musk"
     },
   },
@@ -432,7 +432,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_3918.JPG"],
     tag: "",
     category: "Mould Candles",
-    description: "A whimsical astronaut-shaped candle perfect for space enthusiasts. Hand-poured with premium soy wax, this decorative piece doubles as a functional candle.",
+    description: "A whimsical astronaut shaped candle perfect for space enthusiasts. Hand poured with premium soy wax, this decorative piece doubles as a functional candle.",
     scentNotes: {
       top: "Citrus, Bergamot",
       mid: "Lavender, Sage",
@@ -464,7 +464,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4371.jpg"],
     tag: "",
     category: "Mould Candles",
-    description: "A generous-sized rose and peony candle with intricate petal detailing. Makes a stunning centerpiece while filling your space with romantic floral notes.",
+    description: "A generous sized rose and peony candle with intricate petal detailing. Makes a stunning centerpiece while filling your space with romantic floral notes.",
     scentNotes: {
       top: "Rose, Peony",
       mid: "Lily, Geranium",
@@ -480,7 +480,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4315.jpg"],
     tag: "",
     category: "Mould Candles",
-    description: "A stunning hand-sculpted rose candle with layered petals. Perfect as a gift or decorative centerpiece with real rose essence fragrance.",
+    description: "A stunning hand sculpted rose candle with layered petals. Perfect as a gift or decorative centerpiece with real rose essence fragrance.",
     scentNotes: {
       top: "Rose Petals, Lavender",
       mid: "Peony, Pink Peppercorn",
@@ -528,7 +528,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_3246.JPG"],
     tag: "",
     category: "Mould Candles",
-    description: "A compact tulip-shaped candle perfect for small spaces. Minimal yet elegant, capturing the simple beauty of spring flowers.",
+    description: "A compact tulip shaped candle perfect for small spaces. Minimal yet elegant, capturing the simple beauty of spring flowers.",
     scentNotes: {
       top: "Fresh Florals",
       mid: "Tulip Petals",
@@ -544,7 +544,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4087.JPG"],
     tag: "",
     category: "Mould Candles",
-    description: "A playful bubble-textured candle with a modern aesthetic. Each sphere is carefully crafted for a unique visual and tactile experience.",
+    description: "A playful bubble textured candle with a modern aesthetic. Each sphere is carefully crafted for a unique visual and tactile experience.",
     scentNotes: {
       top: "Citrus Zest",
       mid: "White Tea, Mint",
@@ -560,7 +560,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4100.jpg"],
     tag: "",
     category: "Mould Candles",
-    description: "A vertical arrangement of bubble-textured candle for a contemporary look. Ideal for creating sculptural interest on shelves or tables.",
+    description: "A vertical arrangement of bubble textured candle for a contemporary look. Ideal for creating sculptural interest on shelves or tables.",
     scentNotes: {
       top: "Grapefruit, Lemon",
       mid: "White Pepper, Cardamom",
@@ -576,7 +576,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_3883.JPG"],
     tag: "",
     category: "Mould Candles",
-    description: "A mesmerizing spiral-patterned candle with a minimalist design. Perfect for adding kinetic visual interest to any room.",
+    description: "A mesmerizing spiral patterned candle with a minimalist design. Perfect for adding kinetic visual interest to any room.",
     scentNotes: {
       top: "Eucalyptus, Mint",
       mid: "Bamboo, Aloe",
@@ -592,7 +592,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_9999.jpg"],
     tag: "",
     category: "Mould Candles",
-    description: "A festive Christmas tree-shaped candle with intricate layering. Perfect for holiday decor, scented with warm seasonal spices.",
+    description: "A festive Christmas tree shaped candle with intricate layering. Perfect for holiday decor, scented with warm seasonal spices.",
     scentNotes: {
       top: "Pine, Fir Needle",
       mid: "Cinnamon, Clove",
@@ -608,7 +608,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_3248.JPG"],
     tag: "",
     category: "Mould Candles",
-    description: "Tiny flower-shaped candle perfect for decorative arrangements or small gifts. Sweet and charming with delicate floral scent.",
+    description: "Tiny flower shaped candle perfect for decorative arrangements or small gifts. Sweet and charming with delicate floral scent.",
     scentNotes: {
       top: "Floral Blend",
       mid: "Rose, Lily",
@@ -624,7 +624,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4101.jpg"],
     tag: "",
     category: "Mould Candles",
-    description: "A cheerful sunflower-shaped candle with bright golden tones. Spreads warmth and joy with its sunny disposition and citrus scent.",
+    description: "A cheerful sunflower shaped candle with bright golden tones. Spreads warmth and joy with its sunny disposition and citrus scent.",
     scentNotes: {
       top: "Lemon, Orange",
       mid: "Sunflower, Heliotrope",
@@ -656,7 +656,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4099.jpg"],
     tag: "",
     category: "Mould Candles",
-    description: "A charming cactus-shaped candle capturing the essence of desert botanicals. Minimalist design with a spicy, warm fragrance.",
+    description: "A charming cactus shaped candle capturing the essence of desert botanicals. Minimalist design with a spicy, warm fragrance.",
     scentNotes: {
       top: "Cactus Flower, Bergamot",
       mid: "Arid Spices",
@@ -736,7 +736,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4204.jpg"],
     tag: "",
     category: "Mould Candles",
-    description: "A delightful strawberry-shaped candle with a juicy, fruity aroma. Small and sweet, perfect for adding a pop of color and scent.",
+    description: "A delightful strawberry shaped candle with a juicy, fruity aroma. Small and sweet, perfect for adding a pop of color and scent.",
     scentNotes: {
       top: "Fresh Strawberry",
       mid: "Ripe Berry, Cream",
@@ -752,7 +752,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4148.jpg"],
     tag: "",
     category: "Mould Candles",
-    description: "An elegant acanthus-leaf inspired pillar candle with classical architecture aesthetics. A sophisticated decorative piece with premium scent.",
+    description: "An elegant acanthus leaf inspired pillar candle with classical architecture aesthetics. A sophisticated decorative piece with premium scent.",
     scentNotes: {
       top: "Bergamot, Lavender",
       mid: "Rose, Floral Blend",
@@ -768,7 +768,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4068.jpg"],
     tag: "",
     category: "Mould Candles",
-    description: "A grand empire-style pillar candle with timeless elegance. Perfect for creating a luxurious ambiance in any space.",
+    description: "A grand empire style pillar candle with timeless elegance. Perfect for creating a luxurious ambiance in any space.",
     scentNotes: {
       top: "Citrus, Bergamot",
       mid: "White Florals, Tea",
@@ -786,7 +786,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4133.jpg"],
     tag: "",
     category: "Premium Jar Candles",
-    description: "A premium jar candle with cactus-inspired design and fragrance. Brings desert aesthetics to luxury home spaces.",
+    description: "A premium jar candle with cactus inspired design and fragrance. Brings desert aesthetics to luxury home spaces.",
     scentNotes: {
       top: "Cactus Flower, Citrus",
       mid: "Dry Herbs, Aloe",
@@ -802,7 +802,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4089.jpg"],
     tag: "",
     category: "Signature Candles",
-    description: "A beautiful daisy-themed premium jar candle with fresh floral notes. Perfect for spring and summer.",
+    description: "A beautiful daisy themed premium jar candle with fresh floral notes. Perfect for spring and summer.",
     scentNotes: {
       top: "Fresh Florals, Bergamot",
       mid: "Daisy, Chamomile",
@@ -866,7 +866,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4093.jpg"],
     tag: "",
     category: "Premium Jar Candles",
-    description: "A bright and cheerful sunflower-themed premium jar candle. Infused with summery floral notes to brighten any room.",
+    description: "A bright and cheerful sunflower themed premium jar candle. Infused with summery floral notes to brighten any room.",
     scentNotes: {
       top: "Sunflower, Lemon",
       mid: "Summer Florals, Honey",
@@ -882,7 +882,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4143.jpg"],
     tag: "",
     category: "Premium Jar Candles",
-    description: "A timeless rose-themed premium jar candle. Capturing the essence of a blooming garden with sophisticated floral layers.",
+    description: "A timeless rose themed premium jar candle. Capturing the essence of a blooming garden with sophisticated floral layers.",
     scentNotes: {
       top: "Rose Petals, Bergamot",
       mid: "Red Rose, Geranium",
@@ -914,7 +914,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4103.jpg"],
     tag: "",
     category: "Premium Jar Candles",
-    description: "A grounding, forest-inspired premium jar candle. Brings the serene experience of a wooded grove into your home.",
+    description: "A grounding, forest inspired premium jar candle. Brings the serene experience of a wooded grove into your home.",
     scentNotes: {
       top: "Pine Needles, Eucalyptus",
       mid: "Cypress, Juniper",
@@ -946,7 +946,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4330.jpg"],
     tag: "",
     category: "Premium Jar Candles",
-    description: "An exquisite tulip-inspired premium candle with premium wax blend. A true luxury item for tulip lovers.",
+    description: "An exquisite tulip inspired premium candle with premium wax blend. A true luxury item for tulip lovers.",
     scentNotes: {
       top: "Tulip, Fresh Green",
       mid: "Spring Florals",
@@ -1012,7 +1012,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4136.jpg"],
     tag: "",
     category: "Gel&Soy Jar",
-    description: "A refreshing iced latte-scented gel and soy candle. Perfect for coffee and cream lovers.",
+    description: "A refreshing iced latte scented gel and soy candle. Perfect for coffee and cream lovers.",
     scentNotes: {
       top: "Cold Brew, Espresso",
       mid: "Cream, Vanilla",
@@ -1060,7 +1060,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4085.jpg"],
     tag: "",
     category: "Signature Candles",
-    description: "A romantic heart-patterned gel and soy candle. Perfect for love-themed occasions.",
+    description: "A romantic heart patterned gel and soy candle. Perfect for love themed occasions.",
     scentNotes: {
       top: "Rose, Peony",
       mid: "Floral Blend",
@@ -1076,7 +1076,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4084.jpg"],
     tag: "",
     category: "Signature Candles",
-    description: "A beautiful bouquet of hand-sculpted roses in a signature concrete jar. A timeless floral masterpiece.",
+    description: "A beautiful bouquet of hand sculpted roses in a signature concrete jar. A timeless floral masterpiece.",
     scentNotes: {
       top: "Rose Petals, Geranium",
       mid: "Peony, Rose Bloom",
@@ -1092,7 +1092,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4545.jpg"],
     tag: "",
     category: "Signature Candles",
-    description: "An elegant mix of various hand-sculpted flowers in our signature jar. A vibrant celebration of botanical beauty.",
+    description: "An elegant mix of various hand sculpted flowers in our signature jar. A vibrant celebration of botanical beauty.",
     scentNotes: {
       top: "Mixed Florals, Bergamot",
       mid: "Lily, Jasmine, Lavender",
@@ -1108,7 +1108,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4096.jpg"],
     tag: "",
     category: "Gel&Soy Jar",
-    description: "An explosive heart-burst design gel and soy candle. Vibrant and romantic.",
+    description: "An explosive heart burst design gel and soy candle. Vibrant and romantic.",
     scentNotes: {
       top: "Rose, Jasmine",
       mid: "Gardenia, Peony",
@@ -1124,7 +1124,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4147.jpg"],
     tag: "",
     category: "Gel&Soy Jar",
-    description: "A bold whiskey-inspired gel and soy candle. Sophisticated notes for the connoisseur.",
+    description: "A bold whiskey inspired gel and soy candle. Sophisticated notes for the connoisseur.",
     scentNotes: {
       top: "Whiskey, Oak",
       mid: "Vanilla, Spice",
@@ -1140,7 +1140,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4644.jpg"],
     tag: "",
     category: "Gel&Soy Jar",
-    description: "A delightful heart-themed gel and soy candle, combining visual elegance with a sweet, comforting aroma. Perfect for creating a loving atmosphere and celebrating special moments.",
+    description: "A delightful heart themed gel and soy candle, combining visual elegance with a sweet, comforting aroma. Perfect for creating a loving atmosphere and celebrating special moments.",
     scentNotes: {
       top: "Sweet Berry, Citrus",
       mid: "Vanilla, Floral",
@@ -1172,7 +1172,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4542.jpg"],
     tag: "",
     category: "Gel&Soy Jar",
-    description: "A romantic and vibrant blend of cocktail-inspired aromatics in our signature gel and soy dual-wax jar.",
+    description: "A romantic and vibrant blend of cocktail inspired aromatics in our signature gel and soy dual wax jar.",
     scentNotes: {
       top: "Red Berries, Lime",
       mid: "Cocktail Blend, Peach",
@@ -1206,7 +1206,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4076.jpg"],
     tag: "",
     category: "Mini Jar",
-    description: "A cute heart-shaped mini jar candle. Perfect for small spaces and gifting.",
+    description: "A cute heart shaped mini jar candle. Perfect for small spaces and gifting.",
     scentNotes: {
       top: "Rose, Pink Peppercorn",
       mid: "Floral, Peony",
@@ -1222,7 +1222,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4073.jpg"],
     tag: "",
     category: "Mini Jar",
-    description: "A vibrant heart-burst design in mini jar format. Compact and charming.",
+    description: "A vibrant heart burst design in mini jar format. Compact and charming.",
     scentNotes: {
       top: "Rose, Bergamot",
       mid: "Jasmine, Floral",
@@ -1240,7 +1240,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4153.jpg"],
     tag: "",
     category: "Concrete Pots & More",
-    description: "A sleek moon-shaped concrete pot. Perfect for DIY candle making or decoration.",
+    description: "A sleek moon shaped concrete pot. Perfect for DIY candle making or decoration.",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",
@@ -1256,7 +1256,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4157.jpg"],
     tag: "",
     category: "Concrete Pots & More",
-    description: "A charming starfish-shaped concrete pot. Great for small DIY projects.",
+    description: "A charming starfish shaped concrete pot. Great for small DIY projects.",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",
@@ -1288,7 +1288,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4151.jpg"],
     tag: "",
     category: "Concrete Pots & More",
-    description: "A three-layered concrete pot structure. Perfect for advanced makers.",
+    description: "A three layered concrete pot structure. Perfect for advanced makers.",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",
@@ -1304,7 +1304,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4152.jpg"],
     tag: "",
     category: "Concrete Pots & More",
-    description: "A geometric grid-patterned concrete pot. Modern and versatile.",
+    description: "A geometric grid patterned concrete pot. Modern and versatile.",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",
@@ -1320,7 +1320,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4156.jpg"],
     tag: "",
     category: "Concrete Pots & More",
-    description: "A large nested bowl-style concrete pot. Great for statement candles.",
+    description: "A large nested bowl style concrete pot. Great for statement candles.",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",
@@ -1418,7 +1418,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4201.jpg"],
     tag: "",
     category: "Candle Making Kit",
-    description: "A comprehensive candle-making kit with everything needed to start your candle journey. Includes wax, wicks, oils, moulds, and tools.",
+    description: "A comprehensive candle making kit with everything needed to start your candle journey. Includes wax, wicks, oils, moulds, and tools.",
     scentNotes: {
       top: "Customize your own",
       mid: "Customize your own",
@@ -1434,7 +1434,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4187.PNG"],
     tag: "",
     category: "Candle Making Kit",
-    description: "Create your personalized candle-making kit. Choose your own combination of wax, fragrance, and tools.",
+    description: "Create your personalized candle making kit. Choose your own combination of wax, fragrance, and tools.",
     scentNotes: {
       top: "Customize your own",
       mid: "Customize your own",
@@ -1445,7 +1445,7 @@ export const products: Product[] = [
   // ── Candle Making (Supplies) ───────────────────────────────────
   {
     id: "stone-plaster-g-w",
-    title: "Stone Plaster-G/W",
+    title: "Stone Plaster G/W",
     price: 350,
     sizeTag: "col-span-1 row-span-1",
     img: "/images/IMG_4521.PNG",
@@ -1468,7 +1468,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4171.jpg"],
     tag: "",
     category: "Candle Making Materials",
-    description: "100% pure soy wax for sustainable candle making. Clean-burning and eco-friendly.",
+    description: "100% pure soy wax for sustainable candle making. Clean burning and eco friendly.",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",
@@ -1500,7 +1500,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4181.JPG"],
     tag: "",
     category: "Candle Making Materials",
-    description: "A heart-shaped silicone mould for romantic candle designs.",
+    description: "A heart shaped silicone mould for romantic candle designs.",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",
@@ -1516,7 +1516,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4175.JPG"],
     tag: "",
     category: "Candle Making Materials",
-    description: "A bubble-pattern silicone mould for modern geometric designs.",
+    description: "A bubble pattern silicone mould for modern geometric designs.",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",
@@ -1532,7 +1532,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4188.JPG"],
     tag: "",
     category: "Candle Making Materials",
-    description: "A detailed rose-shaped silicone mould for elegant floral candles.",
+    description: "A detailed rose shaped silicone mould for elegant floral candles.",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",
@@ -1548,7 +1548,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4547.jpg"],
     tag: "",
     category: "Candle Making Materials",
-    description: "A botanical tulip-shaped silicone mould for spring-inspired designs.",
+    description: "A botanical tulip shaped silicone mould for spring inspired designs.",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",
@@ -1564,7 +1564,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4179.JPG"],
     tag: "",
     category: "Candle Making Materials",
-    description: "A small flower-shaped silicone mould for delicate designs.",
+    description: "A small flower shaped silicone mould for delicate designs.",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",
@@ -1580,7 +1580,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4377.JPG"],
     tag: "",
     category: "Candle Making Materials",
-    description: "High-quality wax thread for wick applications and decorative details.",
+    description: "High quality wax thread for wick applications and decorative details.",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",
@@ -1644,7 +1644,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_5125.JPG"],
     tag: "",
     category: "Candle Making Materials",
-    description: "A premium, high-capacity professional melting pot for precision wax heating.",
+    description: "A premium, high capacity professional melting pot for precision wax heating.",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",
@@ -1676,7 +1676,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4636.jpg"],
     tag: "",
     category: "Candle Making Materials",
-    description: "High-quality fragrance oils for personalized scent creation (199-799).",
+    description: "High quality fragrance oils for personalized scent creation (199 to 799).",
     scentNotes: {
       top: "Varies",
       mid: "Varies",
@@ -1740,7 +1740,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4163.jpg"],
     tag: "",
     category: "Candle Making Materials",
-    description: "Replacement jar lids for 100ml and 200ml jars (55-60).",
+    description: "Replacement jar lids for 100ml and 200ml jars (55 to 60).",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",
@@ -1772,7 +1772,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4374.JPG"],
     tag: "",
     category: "Candle Making Materials",
-    description: "A radiant sunflower-shaped silicone mould for creating bright and cheerful floral candles.",
+    description: "A radiant sunflower shaped silicone mould for creating bright and cheerful floral candles.",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",
@@ -1788,7 +1788,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4372.JPG"],
     tag: "",
     category: "Candle Making Materials",
-    description: "A delicate daisy-shaped silicone mould for soft, elegant floral candle designs.",
+    description: "A delicate daisy shaped silicone mould for soft, elegant floral candle designs.",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",
@@ -1804,7 +1804,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4380.JPG"],
     tag: "",
     category: "Candle Making Materials",
-    description: "Double-sided adhesive stickers for securely fixing wicks to the bottom of your jars.",
+    description: "Double sided adhesive stickers for securely fixing wicks to the bottom of your jars.",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",
@@ -1820,7 +1820,7 @@ export const products: Product[] = [
     gallery: ["/images/IMG_4376.JPG"],
     tag: "",
     category: "Candle Making Materials",
-    description: "High-quality cotton wicks with sustainer tabs for consistent and clean burning.",
+    description: "High quality cotton wicks with sustainer tabs for consistent and clean burning.",
     scentNotes: {
       top: "Unscented",
       mid: "Unscented",

@@ -71,7 +71,7 @@ export default function Hero() {
             >
               <Image
                 src="/images/IMG_4143.jpg"
-                alt="Rose Jar Candle hand-poured by Nivati"
+                alt="Rose Jar Candle hand poured by Nivati"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 45vw"

@@ -51,8 +51,8 @@ export default function Collections() {
                   className="absolute inset-[-36px] will-change-transform"
                 >
                   <Image
-                    src="/images/IMG_4088.jpg"
-                    alt="Rose Bloom sculptural soy wax candles on emerald marble"
+                    src="/images/IMG_4068.jpg"
+                    alt="Empire pillar fluted soy wax candles burning softly on wood blocks"
                     fill
                     loading="lazy"
                     quality={85}

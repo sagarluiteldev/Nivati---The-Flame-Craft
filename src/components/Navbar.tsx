@@ -296,7 +296,7 @@ export default function Navbar({
                     Shop All Candles
                   </Link>
                   <div className="flex items-center justify-between text-xs font-sans text-ink/60 pt-1">
-                    <span>Hand-poured in Pokhara</span>
+                    <span>Hand poured in Pokhara</span>
                     <a href="tel:+9779842003249" className="underline">
                       +977 9842003249
                     </a>

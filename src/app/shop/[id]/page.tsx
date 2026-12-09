@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${product.title} | Nivati — The Flame Craft`,
+    title: `${product.title} | Nivati, The Flame Craft`,
     description: `${product.description.substring(0, 155)}...`,
   };
 }
