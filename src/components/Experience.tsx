@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import {
   DeliveryIcon,
-  SupportHeadsetIcon,
+  SupportPhoneIcon,
   CandleIcon,
   QualitySealIcon,
 } from "@/components/Icons";
@@ -17,14 +17,14 @@ const reasons = [
       "Carefully packed candles arrive ready to enjoy, with protective packaging designed to keep every jar and sculpted piece looking beautiful.",
   },
   {
-    icon: SupportHeadsetIcon,
+    icon: SupportPhoneIcon,
     title: "Personal Scent Guidance",
     description:
       "Questions about fragrance, custom colors, or candle care? Reach our Pokhara studio team directly via WhatsApp anytime.",
   },
   {
     icon: CandleIcon,
-    title: "Luxury candles for everyday living",
+    title: "Everyday Luxury Candles",
     description:
       "From minimalist concrete soy jars to sculpted botanical pieces, every candle is hand poured to look beautiful before, during, and after the burn.",
   },
@@ -64,15 +64,15 @@ export default function Experience() {
                   delay: idx * 0.08,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="group border-t border-black/10 pt-[22px] sm:pt-[30px] flex flex-col justify-between items-start gap-[24px] sm:gap-[50px] lg:gap-[100px]"
+                className="group border-t border-black/10 pt-[22px] sm:pt-[30px] flex flex-col items-start gap-[24px] sm:gap-[36px] lg:gap-[48px]"
               >
                 <reason.icon
-                  className="w-[40px] h-[40px] text-olive transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1"
+                  className="w-[40px] h-[40px] text-olive shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1"
                   aria-hidden="true"
                 />
 
-                <div className="flex flex-col gap-[10px]">
-                  <h3 className="font-serif text-[22px] lg:text-[24px] font-medium leading-[1.2] text-ink">
+                <div className="flex flex-col gap-[10px] w-full">
+                  <h3 className="font-serif text-[20px] xl:text-[22px] font-medium leading-[1.2] text-ink">
                     {reason.title}
                   </h3>
                   <p className="font-sans text-[15px] lg:text-[16px] leading-[1.4] text-ink/85">
