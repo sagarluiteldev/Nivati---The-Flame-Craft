@@ -38,18 +38,18 @@ export default function Collections() {
     >
       <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         <div className="flex flex-col gap-[40px] md:gap-[68px] lg:gap-[88px]">
-          {/* Top Grid: Collage Left (IMG_4148 hidden on mobile) + Centered Right Editorial Block */}
+          {/* Top Grid: Collage Left (IMG_4148 placed to the right without overlap, hidden on mobile) + Centered Right Editorial Block */}
           <div
             ref={topCollageRef}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-[24px] lg:gap-[32px] xl:gap-[44px] items-center"
+            className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-[24px] lg:gap-[32px] xl:gap-[44px] items-center"
           >
-            <div className="relative flex items-stretch justify-end">
+            <div className="flex items-end gap-[16px] lg:gap-[20px] xl:gap-[24px]">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.18 }}
                 transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                className="relative w-full md:mr-[16px] lg:mr-[20px] xl:mr-[24px] aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-surface"
+                className="relative flex-1 min-w-0 aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-surface"
               >
                 <motion.div
                   style={{ y: topMainY }}
@@ -69,14 +69,14 @@ export default function Collections() {
 
               <motion.div
                 style={{ y: floatingY }}
-                className="hidden md:block absolute right-0 -bottom-[20px] lg:-bottom-[28px] w-[38%] lg:w-[40%] aspect-[4/5] will-change-transform z-10"
+                className="hidden md:block w-[32%] lg:w-[33%] shrink-0 aspect-[4/5] will-change-transform"
               >
                 <motion.div
                   initial={{ opacity: 0 }}
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative w-full h-full overflow-hidden bg-surface shadow-sm"
+                  className="relative w-full h-full overflow-hidden bg-surface"
                 >
                   <Image
                     src="/images/IMG_4148.jpg"

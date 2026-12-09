@@ -1,14 +1,39 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   FacebookSquircleIcon,
   InstagramSquircleIcon,
   TikTokSquircleIcon,
 } from "@/components/Icons";
 
+const WORDMARK_LETTERS = "NIVATI".split("");
+
+const wordmarkContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.085,
+      delayChildren: 0.05,
+    },
+  },
+};
+
+const wordmarkLetterVariants = {
+  hidden: { opacity: 0, y: 28 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.75,
+      ease: [0.16, 1, 0.3, 1] as const,
+    },
+  },
+};
+
 export default function Footer() {
+  const prefersReducedMotion = useReducedMotion();
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -152,17 +177,34 @@ export default function Footer() {
           </div>
 
           {/* Full-Width All-Caps Sans Brand Wordmark Matching Website Font */}
-          <div className="w-full overflow-hidden pt-2">
-            <motion.p
-              initial={{ opacity: 0, y: 36 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              aria-hidden="true"
-              className="font-sans font-semibold uppercase text-white leading-[0.84] text-center tracking-[-0.02em] select-none w-full text-[22vw] sm:text-[21vw] lg:text-[20vw]"
-            >
-              NIVATI
-            </motion.p>
+          <div className="w-full overflow-hidden pt-2 pb-1">
+            {prefersReducedMotion ? (
+              <p
+                aria-hidden="true"
+                className="font-sans font-semibold uppercase text-white leading-[0.84] text-center tracking-[-0.02em] select-none w-full text-[22vw] sm:text-[21vw] lg:text-[20vw]"
+              >
+                NIVATI
+              </p>
+            ) : (
+              <motion.p
+                variants={wordmarkContainerVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.15 }}
+                aria-hidden="true"
+                className="font-sans font-semibold uppercase text-white leading-[0.84] text-center tracking-[-0.02em] select-none w-full text-[22vw] sm:text-[21vw] lg:text-[20vw]"
+              >
+                {WORDMARK_LETTERS.map((letter, idx) => (
+                  <motion.span
+                    key={`${letter}-${idx}`}
+                    variants={wordmarkLetterVariants}
+                    className="inline-block will-change-transform"
+                  >
+                    {letter}
+                  </motion.span>
+                ))}
+              </motion.p>
+            )}
           </div>
 
           {/* Bottom Copyright Bar with Go to Top Button */}
