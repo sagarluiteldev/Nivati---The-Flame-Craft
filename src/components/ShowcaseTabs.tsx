@@ -72,7 +72,7 @@ export default function ShowcaseTabs() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
-            className="relative min-h-[380px] sm:min-h-[520px] md:min-h-[640px] lg:min-h-[720px] bg-surface overflow-hidden"
+            className="order-2 md:order-1 relative min-h-[380px] sm:min-h-[520px] md:min-h-[640px] lg:min-h-[720px] bg-surface overflow-hidden"
           >
           <AnimatePresence initial={false}>
             <motion.div
@@ -127,9 +127,9 @@ export default function ShowcaseTabs() {
           </div>
         </motion.div>
 
-        {/* Right Column: Centered Heading + Medium Photo + Quote + Link */}
-        <div className="bg-creme py-[40px] md:py-[30px] px-[15px] flex flex-col items-center justify-center text-center">
-          <div className="flex flex-col items-center justify-center gap-[24px] lg:gap-[30px] max-w-[460px]">
+        {/* Right Column (Top on Mobile): Centered Heading + Medium Photo (Desktop/Tablet) + Quote + Link */}
+        <div className="order-1 md:order-2 bg-creme py-[12px] md:py-[30px] px-[15px] flex flex-col items-center justify-center text-center">
+          <div className="flex flex-col items-center justify-center gap-[16px] md:gap-[24px] lg:gap-[30px] w-full max-w-[460px]">
             <div className="relative w-full min-h-[64px] sm:min-h-[78px] lg:min-h-[96px]">
               <AnimatePresence initial={false}>
                 <motion.h2
@@ -145,7 +145,7 @@ export default function ShowcaseTabs() {
               </AnimatePresence>
             </div>
 
-            <div className="relative w-[220px] h-[270px] sm:w-[320px] sm:h-[395px] lg:w-[350px] lg:h-[430px] overflow-hidden bg-surface shrink-0">
+            <div className="hidden md:block relative md:w-[300px] md:h-[370px] lg:w-[350px] lg:h-[430px] overflow-hidden bg-surface shrink-0">
               <AnimatePresence initial={false}>
                 <motion.div
                   key={activeItem.id + "-secondary"}
@@ -169,7 +169,7 @@ export default function ShowcaseTabs() {
             </div>
 
             <div className="w-full max-w-[365px] flex flex-col items-center gap-[20px]">
-              <div className="relative w-full min-h-[96px] sm:min-h-[104px]">
+              <div className="hidden md:block relative w-full min-h-[96px] sm:min-h-[104px]">
                 <AnimatePresence initial={false}>
                   <motion.p
                     key={activeItem.id + "-quote"}

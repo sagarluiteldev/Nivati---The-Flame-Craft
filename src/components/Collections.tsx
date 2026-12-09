@@ -43,7 +43,7 @@ export default function Collections() {
             ref={topCollageRef}
             className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-[24px] lg:gap-[32px] xl:gap-[44px] items-center"
           >
-            <div className="flex items-end gap-[16px] lg:gap-[20px] xl:gap-[24px]">
+            <div className="order-2 lg:order-1 flex items-end gap-[16px] lg:gap-[20px] xl:gap-[24px]">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -91,7 +91,7 @@ export default function Collections() {
               </motion.div>
             </div>
 
-            <div className="w-full max-w-[570px] mx-auto flex flex-col items-center justify-center text-center gap-[16px] lg:gap-[20px]">
+            <div className="order-1 lg:order-2 w-full max-w-[570px] mx-auto flex flex-col items-center justify-center text-center gap-[16px] lg:gap-[20px]">
               <span className="font-sans text-[16px] text-ink leading-[1.2]">
                 Curated Collection
               </span>
