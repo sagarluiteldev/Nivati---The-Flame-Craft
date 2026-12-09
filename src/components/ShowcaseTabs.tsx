@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,7 +15,18 @@ interface ShowcaseItem {
   href: string;
 }
 
+const AUTO_ADVANCE_MS = 2000;
+
 const showcaseItems: ShowcaseItem[] = [
+  {
+    id: "diy-kits",
+    label: "DIY Making Kits",
+    mainImage: "/images/IMG_4201.jpg",
+    secondaryImage: "/images/IMG_4187.PNG",
+    quote:
+      "“Everything you need in one curated box, from wax and wicks to moulds and fragrance oils, to pour your own sanctuary.”",
+    href: "/shop?category=Candle%20Making%20Kit",
+  },
   {
     id: "concrete-jars",
     label: "Concrete Jars",
@@ -34,20 +45,19 @@ const showcaseItems: ShowcaseItem[] = [
       "“A playful fusion of crystal clear gel and creamy soy wax crafted for warm, soothing rituals.”",
     href: "/shop?category=Gel%26Soy%20Jar",
   },
-  {
-    id: "diy-kits",
-    label: "DIY Making Kits",
-    mainImage: "/images/IMG_4201.jpg",
-    secondaryImage: "/images/IMG_4187.PNG",
-    quote:
-      "“Everything you need in one curated box, from wax and wicks to moulds and fragrance oils, to pour your own sanctuary.”",
-    href: "/shop?category=Candle%20Making%20Kit",
-  },
 ];
 
 export default function ShowcaseTabs() {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeItem = showcaseItems[activeIndex];
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setActiveIndex((prev) => (prev + 1) % showcaseItems.length);
+    }, AUTO_ADVANCE_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [activeIndex]);
 
   return (
     <section className="w-full bg-creme overflow-hidden py-[28px] md:py-[44px] lg:py-[56px]">
@@ -61,13 +71,13 @@ export default function ShowcaseTabs() {
             transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
             className="relative min-h-[380px] sm:min-h-[520px] md:min-h-[640px] lg:min-h-[720px] bg-surface overflow-hidden"
           >
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false}>
             <motion.div
               key={activeItem.id}
-              initial={{ opacity: 0, scale: 1.04 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="absolute inset-0"
             >
               <Image
@@ -124,13 +134,13 @@ export default function ShowcaseTabs() {
             />
 
             <div className="relative w-[220px] h-[270px] sm:w-[320px] sm:h-[395px] lg:w-[350px] lg:h-[430px] overflow-hidden bg-surface shrink-0">
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false}>
                 <motion.div
                   key={activeItem.id + "-secondary"}
-                  initial={{ opacity: 0, y: 14, scale: 1.03 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   className="absolute inset-0"
                 >
                   <Image
