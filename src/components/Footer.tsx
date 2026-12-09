@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -10,16 +9,6 @@ import {
 } from "@/components/Icons";
 
 export default function Footer() {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail("");
-  };
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -29,45 +18,13 @@ export default function Footer() {
       <div className="w-full max-w-[1560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         <div className="flex flex-col gap-[32px] lg:gap-[56px]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-[32px] lg:gap-[40px]">
-            {/* Left: Newsletter & Socials */}
-            <div className="w-full max-w-[590px] flex flex-col items-start gap-[20px]">
-              <label
-                htmlFor="footer-newsletter-email"
-                className="font-serif text-[18px] leading-[1.2] text-white"
-              >
-                Sign Up To Newsletter
-              </label>
-
-              {subscribed ? (
-                <div className="w-full bg-creme text-olive p-[20px] text-[15px] font-sans">
-                  Thank you! You are now subscribed to our newsletter.
-                </div>
-              ) : (
-                <form onSubmit={handleSubscribe} className="w-full relative">
-                  <input
-                    id="footer-newsletter-email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Your email"
-                    autoComplete="email"
-                    className="w-full bg-transparent border-b border-creme/20 hover:border-creme focus:border-creme py-[14px] pr-[70px] text-[14px] text-white placeholder:text-white outline-none transition-colors"
-                  />
-                  <button
-                    type="submit"
-                    className="absolute right-0 bottom-0 h-[41px] text-[14px] font-sans font-semibold uppercase text-white hover:opacity-75 transition-opacity cursor-pointer"
-                  >
-                    SUBMIT
-                  </button>
-                </form>
-              )}
-
-              <p className="max-w-[560px] text-creme font-sans text-[15px] sm:text-[16px] leading-[1.6]">
-                By submitting your email, you&apos;ll be the first to know about upcoming updates. You can unsubscribe at any time.
+            {/* Left: Studio Summary & Socials */}
+            <div className="w-full max-w-[460px] flex flex-col items-start gap-[24px]">
+              <p className="text-creme/90 font-sans text-[15px] sm:text-[16px] leading-[1.6]">
+                Hand poured soy and gel candles crafted in small batches in Pokhara, thoughtfully designed to bring warmth and calm to everyday living.
               </p>
 
-              <div className="flex flex-col items-start gap-[16px] pt-2">
+              <div className="flex flex-col items-start gap-[16px]">
                 <h3 className="font-serif text-[18px] leading-[1.2] text-white">
                   Follow Us
                 </h3>
