@@ -22,8 +22,8 @@ export default function Collections() {
 
   const springCfg = { stiffness: 65, damping: 24, mass: 0.7 };
   const topMainY = useSpring(useTransform(topProgress, [0, 1], [-12, 12]), springCfg);
-  const floatingY = useSpring(useTransform(topProgress, [0, 1], [18, -18]), springCfg);
-  const smallSquareY = useSpring(useTransform(bottomProgress, [0, 1], [14, -14]), springCfg);
+  const floatingY = useSpring(useTransform(topProgress, [0, 1], [8, -8]), springCfg);
+  const smallSquareX = useSpring(useTransform(bottomProgress, [0.15, 0.8], [0, 100]), springCfg);
   const tallPhotoY = useSpring(useTransform(bottomProgress, [0, 1], [-14, 14]), springCfg);
 
   return (
@@ -44,7 +44,7 @@ export default function Collections() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.18 }}
                 transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                className="relative w-full lg:mr-[100px] xl:mr-[140px] aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-surface"
+                className="relative w-full md:mr-[24px] lg:mr-[32px] xl:mr-[40px] aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-surface"
               >
                 <motion.div
                   style={{ y: topMainY }}
@@ -63,12 +63,12 @@ export default function Collections() {
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, x: 24 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                 style={{ y: floatingY }}
-                className="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 w-[42%] h-[60%] overflow-hidden bg-surface will-change-transform shadow-sm"
+                className="hidden md:block absolute right-0 bottom-[16px] lg:bottom-[24px] w-[38%] lg:w-[40%] aspect-[4/5] overflow-hidden bg-surface will-change-transform shadow-sm"
               >
                 <Image
                   src="/images/IMG_4148.jpg"
@@ -106,27 +106,27 @@ export default function Collections() {
             </div>
           </div>
 
-          {/* Bottom Grid: Statement + Desktop-only Small Square (IMG_4101) Left | Tall Photo Right */}
+          {/* Bottom Grid: Statement + Desktop/Tablet Small Square (IMG_4101) Left | Tall Photo Right */}
           <div
             ref={bottomCollageRef}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-[24px] lg:gap-[32px] xl:gap-[44px] items-stretch"
+            className="grid grid-cols-1 md:grid-cols-2 gap-[24px] lg:gap-[32px] xl:gap-[44px] items-stretch"
           >
             <div className="flex flex-col justify-between items-start gap-[30px]">
               <div className="w-full max-w-[680px] lg:mt-[70px] xl:mt-[100px] lg:self-end text-center flex flex-col items-center gap-[20px]">
                 <SplitHeading
                   as="h3"
                   text="From calming lavender to warm amber and woodland notes, find a candle that fits your space and your mood."
-                  className="font-serif text-[26px] sm:text-[32px] lg:text-[40px] font-normal leading-[1.2] text-ink"
+                  className="font-serif text-[26px] sm:text-[30px] lg:text-[40px] font-normal leading-[1.2] text-ink"
                 />
               </div>
 
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-                style={{ y: smallSquareY }}
-                className="hidden md:block relative w-[240px] h-[240px] lg:w-[260px] lg:h-[260px] overflow-hidden bg-surface will-change-transform"
+                style={{ x: smallSquareX }}
+                className="hidden md:block relative w-[190px] h-[190px] lg:w-[240px] lg:h-[240px] xl:w-[260px] xl:h-[260px] overflow-hidden bg-surface will-change-transform"
               >
                 <Image
                   src="/images/IMG_4101.jpg"
