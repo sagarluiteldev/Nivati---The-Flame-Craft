@@ -21,10 +21,10 @@ export default function Collections() {
   });
 
   const springCfg = { stiffness: 65, damping: 24, mass: 0.7 };
-  const topMainY = useSpring(useTransform(topProgress, [0, 1], [-16, 16]), springCfg);
+  const topMainY = useSpring(useTransform(topProgress, [0, 1], [-12, 12]), springCfg);
   const floatingY = useSpring(useTransform(topProgress, [0, 1], [18, -18]), springCfg);
   const smallSquareY = useSpring(useTransform(bottomProgress, [0, 1], [14, -14]), springCfg);
-  const tallPhotoY = useSpring(useTransform(bottomProgress, [0, 1], [-16, 16]), springCfg);
+  const tallPhotoY = useSpring(useTransform(bottomProgress, [0, 1], [-14, 14]), springCfg);
 
   return (
     <section
@@ -44,20 +44,20 @@ export default function Collections() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.18 }}
                 transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                className="relative w-full lg:mr-[100px] xl:mr-[140px] aspect-[10/11] overflow-hidden bg-surface"
+                className="relative w-full lg:mr-[100px] xl:mr-[140px] aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-surface"
               >
                 <motion.div
                   style={{ y: topMainY }}
-                  className="absolute inset-[-36px] will-change-transform"
+                  className="absolute inset-x-0 -top-[20px] -bottom-[20px] will-change-transform"
                 >
                   <Image
                     src="/images/IMG_4068.jpg"
                     alt="Empire pillar fluted soy wax candles burning softly on wood blocks"
                     fill
                     loading="lazy"
-                    quality={85}
+                    quality={90}
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover object-center"
+                    className="object-cover object-[50%_55%]"
                   />
                 </motion.div>
               </motion.div>
@@ -149,7 +149,7 @@ export default function Collections() {
             >
               <motion.div
                 style={{ y: tallPhotoY }}
-                className="absolute inset-[-36px] will-change-transform"
+                className="absolute inset-x-0 -top-[24px] -bottom-[24px] will-change-transform"
               >
                 <Image
                   src="/images/Gemini_Generated_Image_l7umx8l7umx8l7um 2.jpg"
