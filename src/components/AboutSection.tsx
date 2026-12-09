@@ -8,8 +8,8 @@ import SplitHeading from "@/components/SplitHeading";
 
 const detailThumbnails = [
   {
-    src: "/images/process_sourced.png",
-    alt: "Ethically sourced natural soy wax and oils",
+    src: "/images/IMG_4644.jpg",
+    alt: "Heart Delight gel and soy candle by Nivati",
   },
   {
     src: "/images/IMG_4078.jpg",

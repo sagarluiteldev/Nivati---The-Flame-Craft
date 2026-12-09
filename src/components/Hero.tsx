@@ -30,8 +30,8 @@ export default function Hero() {
               className="hidden lg:block w-[340px] h-[340px] relative overflow-hidden shrink-0"
             >
               <Image
-                src="/images/moon_candle_aura.jpg"
-                alt="Moon Concrete Jar Candle by Nivati"
+                src="/images/IMG_4103.jpg"
+                alt="Tree Jar Candle by Nivati"
                 fill
                 priority
                 sizes="(max-width: 768px) 340px, 380px"

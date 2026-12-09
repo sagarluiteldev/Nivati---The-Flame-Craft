@@ -10,8 +10,8 @@ interface FeaturedProductsProps {
 }
 
 const FEATURED_IDS = [
-  "concrete-moon",
-  "rose-bowl-candle",
+  "christmas-tree",
+  "message-oval-jar-candle",
   "rose-jar-candle",
   "cake-signature",
 ];
