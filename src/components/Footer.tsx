@@ -95,10 +95,10 @@ export default function Footer() {
                   <Link href="/shop" className="link-sliding-line text-creme py-0.5">
                     Products
                   </Link>
-                  <Link href="/#about" className="link-sliding-line text-creme py-0.5">
+                  <Link href="/about" className="link-sliding-line text-creme py-0.5">
                     About
                   </Link>
-                  <Link href="/#workshops" className="link-sliding-line text-creme py-0.5">
+                  <Link href="/workshops" className="link-sliding-line text-creme py-0.5">
                     Workshops
                   </Link>
                   <Link href="/#faq" className="link-sliding-line text-creme py-0.5">
@@ -171,6 +171,15 @@ export default function Footer() {
                   >
                     nivaticandles@gmail.com
                   </a>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      window.dispatchEvent(new Event("nivati:open-cookie-settings"))
+                    }
+                    className="link-sliding-line text-creme py-0.5 cursor-pointer text-left"
+                  >
+                    Cookie Preferences
+                  </button>
                 </div>
               </div>
             </div>

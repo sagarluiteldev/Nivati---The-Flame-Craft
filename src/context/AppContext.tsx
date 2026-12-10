@@ -2,6 +2,11 @@
 
 import { ReactNode, useState, useEffect, useContext, createContext } from 'react';
 import { MotionConfig } from 'framer-motion';
+import {
+  CART_STORAGE_KEY,
+  canPersistCart,
+  clearEssentialCartStorage,
+} from '@/lib/cookies';
 
 export interface CartItem {
   id: string;
@@ -32,14 +37,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Load cart from localStorage on mount
+  // Load cart from localStorage only when cart persistence is permitted (Accept All or Essential Only)
   useEffect(() => {
     try {
-      const storedCart = localStorage.getItem('nivati-cart');
-      if (storedCart) {
-        requestAnimationFrame(() => {
-          setCart(JSON.parse(storedCart));
-        });
+      if (canPersistCart()) {
+        const storedCart = localStorage.getItem(CART_STORAGE_KEY);
+        if (storedCart) {
+          requestAnimationFrame(() => {
+            setCart(JSON.parse(storedCart));
+          });
+        }
       }
     } catch (e) {
       console.error('Error loading cart from localStorage:', e);
@@ -49,16 +56,38 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  // Save cart to localStorage when it changes
+  // Save cart to localStorage when allowed; clear if user rejects cookies
   useEffect(() => {
-    if (isLoaded) {
-      try {
-        localStorage.setItem('nivati-cart', JSON.stringify(cart));
-      } catch (e) {
-        console.error('Error saving cart to localStorage:', e);
+    if (!isLoaded) return;
+    try {
+      if (canPersistCart()) {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      } else {
+        clearEssentialCartStorage();
       }
+    } catch (e) {
+      console.error('Error syncing cart storage:', e);
     }
   }, [cart, isLoaded]);
+
+  // React immediately when user updates cookie preferences in the banner
+  useEffect(() => {
+    const handleConsentChange = () => {
+      if (!canPersistCart()) {
+        clearEssentialCartStorage();
+      } else {
+        try {
+          localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        } catch {
+          // Ignore storage quota errors
+        }
+      }
+    };
+    window.addEventListener('nivati:consent-changed', handleConsentChange);
+    return () => {
+      window.removeEventListener('nivati:consent-changed', handleConsentChange);
+    };
+  }, [cart]);
   const addToCart = (newItem: CartItem) => {
     setCart((prev) => {
       // Create a unique key for comparing items (ID + metadata)

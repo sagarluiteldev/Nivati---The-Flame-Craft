@@ -9,6 +9,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { products } from "@/lib/data";
+import { getCachedCatalog, setCachedCatalog } from "@/lib/cookies";
 
 interface Props {
   isOpen: boolean;
@@ -23,6 +24,14 @@ export default function SearchOverlay({ isOpen, onClose }: Props) {
   useEffect(() => {
     if (!isOpen) return;
 
+    const cached = getCachedCatalog();
+    if (cached && cached.length > 0) {
+      const frameId = window.requestAnimationFrame(() => {
+        setCatalogProducts(cached);
+      });
+      return () => window.cancelAnimationFrame(frameId);
+    }
+
     fetch("/api/products")
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch products");
@@ -31,6 +40,7 @@ export default function SearchOverlay({ isOpen, onClose }: Props) {
       .then((data) => {
         if (Array.isArray(data)) {
           setCatalogProducts(data);
+          setCachedCatalog(data);
         }
       })
       .catch((err) => {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 
 export default function Workshops() {
@@ -54,6 +55,15 @@ export default function Workshops() {
             />
           </motion.div>
         </motion.div>
+
+        <div className="pt-[16px] sm:pt-[20px] flex justify-center">
+          <Link
+            href="/workshops"
+            className="all-link font-sans font-medium text-[15px] sm:text-[16px] text-ink leading-[1.2]"
+          >
+            Explore Candle Making Workshops
+          </Link>
+        </div>
       </div>
     </section>
   );

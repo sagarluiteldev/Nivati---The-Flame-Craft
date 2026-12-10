@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -12,6 +12,12 @@ import InstagramMarquee from "@/components/InstagramMarquee";
 import SplitHeading from "@/components/SplitHeading";
 import { Product } from "@/lib/data";
 import { getCategoryList, matchesCategory } from "@/lib/catalog";
+import {
+  getCookie,
+  isOptimizationEnabled,
+  LAST_CATEGORY_COOKIE_NAME,
+  setCookie,
+} from "@/lib/cookies";
 
 interface ShopContentProps {
   products: Product[];
@@ -24,6 +30,28 @@ export default function ShopContent({ products }: ShopContentProps) {
   const searchParams = useSearchParams();
   const activeCategory = searchParams.get("category") || "All";
   const [currentPage, setCurrentPage] = useState(1);
+  const [lastCategory, setLastCategory] = useState<string | null>(null);
+
+  useEffect(() => {
+    const syncLastCategory = () => {
+      if (!isOptimizationEnabled()) {
+        setLastCategory(null);
+        return;
+      }
+      const saved = getCookie(LAST_CATEGORY_COOKIE_NAME);
+      if (saved && saved !== "All") {
+        setLastCategory(saved);
+      } else {
+        setLastCategory(null);
+      }
+    };
+
+    syncLastCategory();
+    window.addEventListener("nivati:consent-changed", syncLastCategory);
+    return () => {
+      window.removeEventListener("nivati:consent-changed", syncLastCategory);
+    };
+  }, []);
 
   const categories = useMemo(() => getCategoryList(products), [products]);
 
@@ -47,6 +75,10 @@ export default function ShopContent({ products }: ShopContentProps) {
       params.delete("category");
     } else {
       params.set("category", cat);
+    }
+    if (isOptimizationEnabled()) {
+      setCookie(LAST_CATEGORY_COOKIE_NAME, cat);
+      setLastCategory(cat === "All" ? null : cat);
     }
     setCurrentPage(1);
     const queryStr = params.toString();
@@ -94,6 +126,16 @@ export default function ShopContent({ products }: ShopContentProps) {
               <h2 className="font-serif text-[24px] lg:text-[34px] font-normal leading-[1.2] text-ink">
                 Category List
               </h2>
+
+              {activeCategory === "All" && lastCategory && (
+                <button
+                  type="button"
+                  onClick={() => handleCategoryChange(lastCategory)}
+                  className="text-left px-3 py-1.5 bg-surface border border-olive/30 text-[12px] font-sans text-olive hover:bg-olive hover:text-creme transition-colors cursor-pointer"
+                >
+                  Resume: {lastCategory} →
+                </button>
+              )}
 
               <ul className="flex flex-row lg:flex-col items-center lg:items-start gap-[8px] lg:gap-y-[10px] list-none p-0 m-0 w-full overflow-x-auto pb-1 lg:pb-0 lg:overflow-visible scrollbar-hide">
                 {categories.map((cat) => {

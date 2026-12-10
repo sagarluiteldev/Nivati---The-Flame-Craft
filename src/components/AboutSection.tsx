@@ -87,7 +87,7 @@ export default function AboutSection() {
             />
 
             <Link
-              href="/shop"
+              href="/about"
               className="all-link font-sans font-medium text-[16px] text-ink leading-[1.2]"
             >
               More About Us

@@ -6,6 +6,7 @@ import { AppProvider } from "@/context/AppContext";
 
 const CartDrawer = dynamic(() => import("@/components/CartDrawer"));
 const SmoothScroller = dynamic(() => import("@/components/SmoothScroller"));
+const CookieConsent = dynamic(() => import("@/components/CookieConsent"));
 
 const inter = Inter({
   variable: "--font-inter",
@@ -179,6 +180,7 @@ export default function RootLayout({
           <SmoothScroller />
           {children}
           <CartDrawer />
+          <CookieConsent />
         </AppProvider>
       </body>
     </html>
