@@ -40,18 +40,29 @@ export default function Hero() {
               />
             </motion.div>
 
-            <div className="w-full max-w-[540px] mx-auto flex flex-col items-center text-center gap-[20px] lg:gap-[26px]">
+            <div className="w-full max-w-[540px] mx-auto flex flex-col items-center text-center gap-[16px] lg:gap-[20px]">
               <SplitHeading
                 as="h1"
                 immediate
-                text="Light up every precious moment."
+                text="Premium scented candles crafted to match your mood."
                 className="font-serif text-ink text-[30px] sm:text-[34px] lg:text-[44px] font-normal leading-[1.2] text-center"
               />
+
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.75, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                className="font-sans text-[14px] sm:text-[15px] leading-[1.55] text-ink/75 max-w-[440px]"
+              >
+                Hand poured soy and gel candles tailored with your choice of
+                colors, calming fragrances, and custom keepsake details.
+              </motion.p>
 
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.75, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                className="pt-1"
               >
                 <Link
                   href="/shop"
@@ -70,8 +81,8 @@ export default function Hero() {
               className="absolute inset-[-36px] will-change-transform"
             >
               <Image
-                src="/images/IMG_4143.jpg"
-                alt="Rose Jar Candle hand poured by Nivati"
+                src="/images/hero-collection.jpg"
+                alt="Collection of hand poured sculpted flower, concrete bowl, cocktail glass, and soy candles by Nivati"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 45vw"
