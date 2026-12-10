@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import SplitHeading from "@/components/SplitHeading";
@@ -39,8 +39,7 @@ export default function AboutSection() {
     offset: ["start end", "end start"],
   });
 
-  const rawY = useTransform(scrollYProgress, [0, 1], [-14, 14]);
-  const parallaxY = useSpring(rawY, { stiffness: 70, damping: 24, mass: 0.6 });
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [-12, 12]);
 
   return (
     <section id="about" className="bg-creme">
@@ -51,8 +50,8 @@ export default function AboutSection() {
             ref={photoRef}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            viewport={{ once: true, amount: 0.18 }}
-            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="relative aspect-[3/4] w-full max-w-[440px] lg:max-w-[500px] xl:max-w-[540px] mx-auto overflow-hidden bg-surface"
           >
             <motion.div
@@ -97,24 +96,24 @@ export default function AboutSection() {
               {detailThumbnails.map((thumb, idx) => (
                 <motion.div
                   key={thumb.src}
-                  initial={{ opacity: 0, y: 22 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.12 }}
                   transition={{
                     duration: 0.75,
-                    delay: idx * 0.09,
-                    ease: [0.16, 1, 0.3, 1],
+                    delay: idx * 0.07,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
                   className="group relative aspect-[3/4] w-full sm:w-[150px] sm:h-[195px] overflow-hidden bg-surface shrink-0"
                 >
                   <Image
                     src={thumb.src}
                     alt={thumb.alt}
-                    fill
+                    width={150}
+                    height={195}
                     loading="lazy"
                     quality={80}
-                    sizes="150px"
-                    className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                   />
                 </motion.div>
               ))}

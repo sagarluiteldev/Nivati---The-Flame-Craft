@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Libre_Caslon_Text, Lora } from "next/font/google";
 import dynamic from "next/dynamic";
-import "./globals.css";
+import "./nivati.css";
 import { AppProvider } from "@/context/AppContext";
 
 const CartDrawer = dynamic(() => import("@/components/CartDrawer"));

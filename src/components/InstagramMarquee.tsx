@@ -42,10 +42,10 @@ export default function InstagramMarquee() {
 
       {/* Bottom-Aligned Staggered Skyline Marquee */}
       <motion.div
-        initial={{ opacity: 0, y: 22 }}
+        initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         className="marquee-group overflow-hidden"
       >
         <div
@@ -70,11 +70,11 @@ export default function InstagramMarquee() {
                   <Image
                     src={item.src}
                     alt={dup === 0 ? item.alt : ""}
-                    fill
+                    width={150}
+                    height={250}
                     loading="lazy"
                     quality={75}
-                    sizes="150px"
-                    className="object-cover object-center hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   />
                 </a>
               ))}

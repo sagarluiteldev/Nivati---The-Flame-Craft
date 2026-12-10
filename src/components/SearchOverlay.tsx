@@ -93,13 +93,15 @@ export default function SearchOverlay({ isOpen, onClose }: Props) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.42, 0, 0.58, 1] }}
             onClick={onClose}
             className="absolute inset-0 bg-creme/95 backdrop-blur-md"
           />
           <motion.div
-            initial={{ opacity: 0, y: -16 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="relative w-full max-w-3xl mx-auto flex flex-col"
           >
             <button

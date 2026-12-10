@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import SplitHeading from "@/components/SplitHeading";
@@ -25,11 +25,10 @@ export default function Collections() {
     offset: ["start 85%", "end 45%"],
   });
 
-  const springCfg = { stiffness: 65, damping: 24, mass: 0.7 };
-  const topMainY = useSpring(useTransform(topProgress, [0, 1], [-12, 12]), springCfg);
-  const floatingY = useSpring(useTransform(topProgress, [0, 1], [10, -10]), springCfg);
-  const squareTrackX = useSpring(useTransform(squareProgress, [0, 1], ["0%", "100%"]), springCfg);
-  const tallPhotoY = useSpring(useTransform(bottomProgress, [0, 1], [-14, 14]), springCfg);
+  const topMainY = useTransform(topProgress, [0, 1], [-12, 12]);
+  const floatingY = useTransform(topProgress, [0, 1], [10, -10]);
+  const squareTrackX = useTransform(squareProgress, [0, 1], ["0%", "100%"]);
+  const tallPhotoY = useTransform(bottomProgress, [0, 1], [-14, 14]);
 
   return (
     <section
@@ -41,14 +40,14 @@ export default function Collections() {
           {/* Top Grid: Collage Left (IMG_4148 placed to the right without overlap, hidden on mobile) + Centered Right Editorial Block */}
           <div
             ref={topCollageRef}
-            className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-[24px] lg:gap-[32px] xl:gap-[44px] items-center"
+            className="relative grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-[24px] lg:gap-[32px] xl:gap-[44px] items-center"
           >
             <div className="order-2 lg:order-1 flex items-end gap-[16px] lg:gap-[20px] xl:gap-[24px]">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.18 }}
-                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                 className="relative flex-1 min-w-0 aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-surface"
               >
                 <motion.div
@@ -74,18 +73,18 @@ export default function Collections() {
                 <motion.div
                   initial={{ opacity: 0 }}
                   whileInView={{ opacity: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.85, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                   className="relative w-full h-full overflow-hidden bg-surface"
                 >
                   <Image
                     src="/images/IMG_4148.jpg"
                     alt="Acanthus pillar sculpted candle"
-                    fill
+                    width={320}
+                    height={400}
                     loading="lazy"
                     quality={80}
-                    sizes="320px"
-                    className="object-cover object-center"
+                    className="w-full h-full object-cover object-center"
                   />
                 </motion.div>
               </motion.div>
@@ -118,7 +117,7 @@ export default function Collections() {
           {/* Bottom Grid: Statement + Desktop/Tablet Small Square (IMG_4101) Left | Tall Photo Right */}
           <div
             ref={bottomCollageRef}
-            className="grid grid-cols-1 md:grid-cols-2 gap-[24px] lg:gap-[32px] xl:gap-[44px] items-stretch"
+            className="relative grid grid-cols-1 md:grid-cols-2 gap-[24px] lg:gap-[32px] xl:gap-[44px] items-stretch"
           >
             <div className="flex flex-col justify-between items-start gap-[30px]">
               <div className="w-full max-w-[680px] lg:mt-[70px] xl:mt-[100px] lg:self-end text-center flex flex-col items-center gap-[20px]">
@@ -137,18 +136,18 @@ export default function Collections() {
                   <motion.div
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                    viewport={{ once: true, amount: 0.12 }}
+                    transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                     className="relative w-[190px] h-[190px] lg:w-[240px] lg:h-[240px] xl:w-[260px] xl:h-[260px] overflow-hidden bg-surface"
                   >
                     <Image
                       src="/images/IMG_4101.jpg"
                       alt="Sunflower sculpted candle"
-                      fill
+                      width={260}
+                      height={260}
                       loading="lazy"
                       quality={80}
-                      sizes="260px"
-                      className="object-cover object-center"
+                      className="w-full h-full object-cover object-center"
                     />
                   </motion.div>
                 </motion.div>
@@ -156,10 +155,10 @@ export default function Collections() {
             </div>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
               className="relative aspect-[5/6] lg:min-h-[720px] w-full overflow-hidden bg-surface"
             >
               <motion.div

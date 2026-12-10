@@ -117,7 +117,7 @@ export default function Navbar({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.32, ease: [0.42, 0, 0.58, 1] }}
             onClick={() => setIsMobileMenuOpen(false)}
             className="fixed inset-0 z-30 bg-black/20 backdrop-blur-[1px] lg:hidden"
           />
@@ -275,17 +275,17 @@ export default function Navbar({
               role="dialog"
               aria-modal="true"
               aria-label="Mobile Navigation"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:hidden overflow-hidden bg-white border-t border-black/10 shadow-[0_18px_40px_rgba(24,34,25,0.12)] pointer-events-auto"
+              initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+              animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+              exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:hidden overflow-hidden bg-white border-t border-black/10 shadow-[0_18px_40px_rgba(24,34,25,0.12)] pointer-events-auto will-change-[opacity,clip-path]"
             >
               <motion.div
-                initial={{ opacity: 0, y: -8 }}
+                initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 className="px-4 sm:px-6 pt-2 pb-5 flex flex-col"
               >
                 <nav aria-label="Mobile" className="flex flex-col">

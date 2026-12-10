@@ -22,7 +22,7 @@ export default function ProductCard({
 
   return (
     <article className="bg-surface p-[8px] sm:p-[10px] h-full flex flex-col gap-[12px] sm:gap-[20px] group">
-      <Link href={`/shop/${product.id}`} className="block w-full">
+      <Link href={`/shop/${product.id}`} className="block w-full shrink-0">
         <div className="relative aspect-[10/11] w-full overflow-hidden bg-creme">
           <Image
             src={product.img}
@@ -30,7 +30,7 @@ export default function ProductCard({
             fill
             priority={priority}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+            className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
           />
 
           {secondaryImage && (
@@ -39,7 +39,7 @@ export default function ProductCard({
               alt={`${product.title} alternate view`}
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-              className="object-cover object-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out"
+              className="object-cover object-center opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-in-out"
             />
           )}
         </div>

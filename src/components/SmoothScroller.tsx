@@ -26,14 +26,11 @@ export default function SmoothScroller() {
       if (window.innerWidth < 768) return;
 
       lenisInstance = new Lenis({
-        duration: 1.25,
-        lerp: 0.08,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        lerp: 0.075,
         orientation: "vertical",
         gestureOrientation: "vertical",
         smoothWheel: true,
-        wheelMultiplier: 0.95,
-        touchMultiplier: 1.4,
+        wheelMultiplier: 0.9,
         infinite: false,
       });
 

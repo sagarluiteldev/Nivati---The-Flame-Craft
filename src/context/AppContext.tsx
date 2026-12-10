@@ -37,6 +37,28 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
+  // Clear any leftover Service Workers from other localhost projects that can serve stale CSS/JS
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
+    const isLocalhost =
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+    if (!isLocalhost) return;
+
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker
+      .getRegistrations()
+      .then(async (regs) => {
+        if (regs.length === 0) return;
+        await Promise.all(regs.map((r) => r.unregister()));
+        if (hadController && !sessionStorage.getItem('nivati_sw_cleared')) {
+          sessionStorage.setItem('nivati_sw_cleared', '1');
+          window.location.reload();
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   // Load cart from localStorage only when cart persistence is permitted (Accept All or Essential Only)
   useEffect(() => {
     try {

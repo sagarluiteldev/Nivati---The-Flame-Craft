@@ -52,13 +52,13 @@ export default function FaqSection() {
             {faqs.map((faq, idx) => (
               <motion.div
                 key={faq.question}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{
                   duration: 0.7,
-                  delay: idx * 0.06,
-                  ease: [0.16, 1, 0.3, 1],
+                  delay: idx * 0.05,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
               >
                 <details className="faq-details group bg-surface w-full">

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 export default function Workshops() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -14,8 +14,7 @@ export default function Workshops() {
     offset: ["start end", "end start"],
   });
 
-  const rawScale = useTransform(scrollYProgress, [0, 1], [1, 1.035]);
-  const scrollScale = useSpring(rawScale, { stiffness: 70, damping: 24, mass: 0.6 });
+  const scrollScale = useTransform(scrollYProgress, [0, 1], [1, 1.03]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -33,8 +32,8 @@ export default function Workshops() {
           ref={containerRef}
           initial={prefersReducedMotion ? false : { opacity: 0.85 }}
           whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="relative w-full h-[220px] min-[420px]:h-[250px] sm:h-auto sm:aspect-[2.6/1] lg:aspect-[2.95/1] overflow-hidden bg-white"
         >
           <motion.div

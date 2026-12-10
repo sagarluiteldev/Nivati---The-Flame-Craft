@@ -24,6 +24,7 @@ export default function CartDrawer() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.42, 0, 0.58, 1] }}
             onClick={() => setIsCartOpen(false)}
             className="fixed inset-0 z-50 bg-olive-deep/40 backdrop-blur-sm"
           />
@@ -36,7 +37,7 @@ export default function CartDrawer() {
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{ type: "spring", damping: 28, stiffness: 240 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-creme border-l border-ink/15 shadow-2xl flex flex-col overscroll-contain"
           >
             {/* Header */}

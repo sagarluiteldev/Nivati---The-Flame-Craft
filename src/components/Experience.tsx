@@ -56,18 +56,18 @@ export default function Experience() {
             {reasons.map((reason, idx) => (
               <motion.div
                 key={reason.title}
-                initial={{ opacity: 0, y: 26 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{
-                  duration: 0.85,
-                  delay: idx * 0.08,
-                  ease: [0.16, 1, 0.3, 1],
+                  duration: 0.75,
+                  delay: idx * 0.06,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
                 className="group border-t border-black/10 pt-[22px] sm:pt-[30px] flex flex-col items-start gap-[24px] sm:gap-[36px] lg:gap-[48px]"
               >
                 <reason.icon
-                  className="w-[40px] h-[40px] text-olive shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1"
+                  className="w-[40px] h-[40px] text-olive shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1"
                   aria-hidden="true"
                 />
 

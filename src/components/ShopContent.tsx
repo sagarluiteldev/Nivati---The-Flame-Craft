@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import { useSearchParams, useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
@@ -184,25 +184,22 @@ export default function ShopContent({ products }: ShopContentProps) {
                   </button>
                 </div>
               ) : (
-                <motion.div
-                  layout
-                  className="grid grid-cols-2 xl:grid-cols-3 gap-[12px] sm:gap-[20px] lg:gap-[24px]"
-                >
-                  <AnimatePresence mode="popLayout">
-                    {paginatedProducts.map((product) => (
-                      <motion.div
-                        layout
-                        key={product.id}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.98 }}
-                        transition={{ duration: 0.25 }}
-                      >
-                        <ProductCard product={product} />
-                      </motion.div>
-                    ))}
-                  </AnimatePresence>
-                </motion.div>
+                <div className="grid grid-cols-2 xl:grid-cols-3 gap-[12px] sm:gap-[20px] lg:gap-[24px]">
+                  {paginatedProducts.map((product, idx) => (
+                    <motion.div
+                      key={product.id}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.45,
+                        delay: Math.min(idx * 0.03, 0.24),
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
+                      <ProductCard product={product} />
+                    </motion.div>
+                  ))}
+                </div>
               )}
 
               {/* Aroma Studio Pagination */}

@@ -43,13 +43,13 @@ export default function FeaturedProducts({ products }: FeaturedProductsProps) {
             {displayProducts.map((product, idx) => (
               <motion.div
                 key={product.id}
-                initial={{ opacity: 0, y: 28 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{
-                  duration: 0.8,
-                  delay: idx * 0.08,
-                  ease: [0.16, 1, 0.3, 1],
+                  duration: 0.75,
+                  delay: idx * 0.06,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
               >
                 <ProductCard product={product} />

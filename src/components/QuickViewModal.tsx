@@ -142,6 +142,7 @@ export default function QuickViewModal({ product, isOpen, onClose }: Props) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.42, 0, 0.58, 1] }}
             onClick={onClose}
             className="fixed inset-0 bg-olive-deep/40 backdrop-blur-sm touch-none"
           />
@@ -156,10 +157,10 @@ export default function QuickViewModal({ product, isOpen, onClose }: Props) {
                 contentScrollRef.current.scrollTop += e.deltaY;
               }
             }}
-            initial={{ opacity: 0, scale: 0.96, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 16 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
             className="relative w-full max-w-225 bg-creme border border-ink/15 shadow-2xl overflow-hidden flex flex-col md:flex-row max-h-[85vh] min-h-0 z-10 overscroll-contain"
           >
             <button
@@ -174,9 +175,9 @@ export default function QuickViewModal({ product, isOpen, onClose }: Props) {
             {/* Image Section */}
             <div className="shrink-0 md:w-1/2 relative min-h-56 sm:min-h-72 md:h-auto bg-surface overflow-hidden">
               <motion.img
-                initial={{ scale: 1.06, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.6 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.55, ease: [0.42, 0, 0.58, 1] }}
                 src={product.img}
                 alt={product.title}
                 className="absolute inset-0 w-full h-full object-cover pointer-events-none"

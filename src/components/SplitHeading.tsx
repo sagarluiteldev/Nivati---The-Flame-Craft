@@ -23,20 +23,20 @@ export default function SplitHeading({
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: 0.045,
+        staggerChildren: 0.025,
         delayChildren: delay,
       },
     },
   };
 
   const wordVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 10 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.78,
-        ease: [0.16, 1, 0.3, 1] as const,
+        duration: 0.72,
+        ease: [0.22, 1, 0.36, 1] as const,
       },
     },
   };
@@ -49,7 +49,7 @@ export default function SplitHeading({
       initial="hidden"
       {...(immediate
         ? { animate: "visible" }
-        : { whileInView: "visible", viewport: { once: true, amount: 0.15 } })}
+        : { whileInView: "visible", viewport: { once: true, amount: 0.1 } })}
       className={className}
     >
       {words.map((word, idx) => (

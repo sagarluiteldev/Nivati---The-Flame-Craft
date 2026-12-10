@@ -251,9 +251,9 @@ export default function WorkshopsPageClient() {
 
             <div className="lg:col-span-6 grid grid-cols-12 gap-[12px] sm:gap-[16px] items-end">
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                 className="col-span-8 relative aspect-[4/5] w-full overflow-hidden bg-surface"
               >
                 <Image
@@ -269,12 +269,12 @@ export default function WorkshopsPageClient() {
 
               <div className="col-span-4 flex flex-col gap-[12px] sm:gap-[16px]">
                 <motion.div
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
-                    duration: 0.9,
-                    delay: 0.1,
-                    ease: [0.16, 1, 0.3, 1],
+                    duration: 0.85,
+                    delay: 0.08,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
                   className="relative aspect-[3/4] w-full overflow-hidden bg-surface"
                 >
@@ -290,12 +290,12 @@ export default function WorkshopsPageClient() {
                 </motion.div>
 
                 <motion.div
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
-                    duration: 0.9,
-                    delay: 0.18,
-                    ease: [0.16, 1, 0.3, 1],
+                    duration: 0.85,
+                    delay: 0.14,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
                   className="relative aspect-square w-full overflow-hidden bg-surface"
                 >
@@ -347,13 +347,13 @@ export default function WorkshopsPageClient() {
             {workshopFormats.map((format, idx) => (
               <motion.article
                 key={format.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{
-                  duration: 0.8,
-                  delay: idx * 0.08,
-                  ease: [0.16, 1, 0.3, 1],
+                  duration: 0.75,
+                  delay: idx * 0.06,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
                 className="bg-white border border-black/10 p-[24px] sm:p-[30px] flex flex-col justify-between gap-[24px]"
               >
