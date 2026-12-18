@@ -215,7 +215,7 @@ export default function WorkshopsPageClient() {
 
                 <a
                   href="#formats"
-                  className="all-link font-sans font-medium text-[15px] sm:text-[16px] text-ink py-[10px] text-center"
+                  className="btn-mesh inline-flex items-center justify-center px-[26px] py-[15px] text-[15px] font-sans font-medium leading-[1.2] text-center"
                 >
                   Explore Workshop Formats
                 </a>

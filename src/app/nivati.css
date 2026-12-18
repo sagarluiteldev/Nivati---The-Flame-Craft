@@ -72,16 +72,26 @@
   }
 }
 
-/* Crisp matte primary green button */
+/* Crisp matte primary green button — pure white text, zero glow, subtle desktop-only hover lift */
 .btn-mesh {
   background-color: var(--theme-olive);
-  color: var(--theme-creme) !important;
-  transition: background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #ffffff !important;
+  box-shadow: none;
+  transition: background-color 0.36s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.36s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.btn-mesh:hover:not(:disabled) {
-  background-color: var(--theme-olive-deep);
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .btn-mesh:hover:not(:disabled) {
+    background-color: var(--theme-olive-deep);
+    transform: translateY(-2px);
+    box-shadow: none;
+  }
+}
+
+.btn-mesh:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 /* Admin legacy mesh helper preserved */

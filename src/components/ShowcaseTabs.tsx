@@ -93,7 +93,7 @@ export default function ShowcaseTabs() {
 
                 <Link
                   href="/shop?category=Candle%20Making%20Kit"
-                  className="all-link font-sans font-medium text-[16px] text-ink leading-[1.2]"
+                  className="btn-mesh inline-flex items-center justify-center px-[26px] py-[14px] font-sans font-medium text-[15px] sm:text-[16px] leading-[1.2]"
                 >
                   Shop the collection
                 </Link>

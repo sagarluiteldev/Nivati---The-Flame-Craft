@@ -58,7 +58,7 @@ export default function Workshops() {
         <div className="pt-[16px] sm:pt-[20px] flex justify-center">
           <Link
             href="/workshops"
-            className="all-link font-sans font-medium text-[15px] sm:text-[16px] text-ink leading-[1.2]"
+            className="btn-mesh inline-flex items-center justify-center px-[26px] py-[14px] font-sans font-medium text-[15px] sm:text-[16px] leading-[1.2] text-center"
           >
             Explore Candle Making Workshops
           </Link>

@@ -112,7 +112,7 @@ export default function AboutPageClient() {
                 </Link>
                 <Link
                   href="/workshops"
-                  className="all-link font-sans font-medium text-[15px] sm:text-[16px] text-ink py-[10px] text-center"
+                  className="btn-mesh inline-flex items-center justify-center px-[26px] py-[14px] text-[15px] font-sans font-medium leading-[1.2] text-center"
                 >
                   Explore Workshops
                 </Link>
@@ -223,7 +223,7 @@ export default function AboutPageClient() {
 
             <Link
               href="/shop"
-              className="all-link font-sans font-medium text-[15px] text-ink shrink-0"
+              className="btn-mesh inline-flex items-center justify-center self-start sm:self-auto px-[26px] py-[14px] font-sans font-medium text-[15px] leading-[1.2] shrink-0"
             >
               View Full Collection
             </Link>

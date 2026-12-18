@@ -16,7 +16,6 @@ import SearchOverlay from "@/components/SearchOverlay";
 const navItems = [
   { label: "Home", href: "/" },
   { label: "Shop", href: "/shop" },
-  { label: "Collections", href: "/#collections" },
   { label: "About Us", href: "/about" },
   { label: "Workshops", href: "/workshops" },
   { label: "Wholesale", href: "/wholesale" },
