@@ -610,7 +610,7 @@ export default function WorkshopsPageClient() {
               </div>
               <div className="col-span-6 relative aspect-[4/3] overflow-hidden bg-olive-deep">
                 <Image
-                  src="/images/IMG_4187.PNG"
+                  src="/images/kit-full-set.jpg"
                   alt="Complete Nivati candle making kit with melting pot, heat gun, moulds, jars, wicks, and labels"
                   fill
                   loading="lazy"

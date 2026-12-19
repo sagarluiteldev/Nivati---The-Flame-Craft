@@ -111,10 +111,22 @@ export function productSupportsPersonalization(product: Pick<Product, "category"
   ].some((category) => normalizeCategories(product.category).includes(category));
 }
 
+const LEGACY_IMAGE_REPLACEMENTS: Record<string, string> = {
+  "/images/IMG_4201.jpg": "/images/kit-full-set.jpg",
+  "/images/IMG_4187.PNG": "/images/kit-basic-set.jpg",
+};
+
+function resolveCatalogImageUrl(src: string): string {
+  const trimmed = src.trim();
+  return LEGACY_IMAGE_REPLACEMENTS[trimmed] ?? trimmed;
+}
+
 export function mapProductRowToProduct(row: ProductRow): Product {
   const categories = row.categories?.filter(Boolean) ?? [];
-  const gallery = row.gallery?.filter(Boolean) ?? [];
-  const primaryImage = row.primary_image?.trim() || gallery[0] || "";
+  const gallery = (row.gallery?.filter(Boolean) ?? []).map(resolveCatalogImageUrl);
+  const primaryImage = resolveCatalogImageUrl(
+    row.primary_image?.trim() || gallery[0] || "",
+  );
 
   return {
     id: row.id,

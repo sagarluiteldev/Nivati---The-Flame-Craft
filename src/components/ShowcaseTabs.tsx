@@ -37,7 +37,7 @@ export default function ShowcaseTabs() {
               className="absolute inset-x-0 -top-[20px] -bottom-[20px] will-change-transform"
             >
               <Image
-                src="/images/IMG_4201.jpg"
+                src="/images/kit-full-set.jpg"
                 alt="DIY Candle Making Kit by Nivati"
                 fill
                 loading="lazy"
@@ -69,7 +69,7 @@ export default function ShowcaseTabs() {
                   className="w-full h-full"
                 >
                   <Image
-                    src="/images/IMG_4187.PNG"
+                    src="/images/kit-basic-set.jpg"
                     alt="DIY Making Kits detail"
                     width={350}
                     height={430}

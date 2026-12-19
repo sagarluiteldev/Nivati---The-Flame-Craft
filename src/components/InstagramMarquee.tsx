@@ -16,7 +16,7 @@ const feedItems = [
   { src: "/images/IMG_4327.jpg", alt: "Strawberry Iced Matcha Candle", heightClass: "h-[150px]" },
   { src: "/images/IMG_4148.jpg", alt: "Acanthus Pillar Candle", heightClass: "h-[150px]" },
   { src: "/images/IMG_4332.jpg", alt: "Strawberry Jar Candle", heightClass: "h-[200px]" },
-  { src: "/images/IMG_4201.jpg", alt: "Candle Making Kit", heightClass: "h-[250px]" },
+  { src: "/images/kit-full-set.jpg", alt: "Candle Making Kit", heightClass: "h-[250px]" },
 ];
 
 export default function InstagramMarquee() {
